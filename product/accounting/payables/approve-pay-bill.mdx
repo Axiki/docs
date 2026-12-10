@@ -13,7 +13,7 @@ Check the supplier, reference, dates, currency, amount, and accounting allocatio
 
 ## Posting permission
 
-Posting is protected by `bill.post`. Creating or viewing a bill does not imply authority to post it.
+Posting requires the appropriate permission. Creating or viewing a Bill does not imply authority to post it.
 
 If your workspace uses approvals, the bill can also need operational review before the finance action is allowed.
 
@@ -33,7 +33,7 @@ If you record only the cash payment and skip the bill, A/P Aging cannot show wha
 
 ## Voiding or deleting
 
-The permission model includes separate `bill.void` and `bill.delete` actions. Voiding applies to a draft bill with no linked journal entry or recorded payment. A posted or paid bill needs an accounting correction; it should not be voided or deleted as if it were still a draft.
+Voiding and deleting a Bill are separate actions. Voiding applies to an eligible draft Bill with no linked financial entry or recorded payment. A posted or paid Bill needs an accounting correction; it should not be voided or deleted as if it were still a draft.
 
 ## A/P Aging
 

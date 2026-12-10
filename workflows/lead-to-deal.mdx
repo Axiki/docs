@@ -37,7 +37,7 @@ Qualification is not a status shortcut. It is a controlled lifecycle action.
 
 Open the lead and start the qualification flow. The current qualification workflow asks you to confirm the required qualification checks and provide a real next action. Those confirmations are not hidden editors for fields such as owner, budget or timeline. They are confirmations that the qualification criteria have been reviewed.
 
-The database lifecycle contract requires the required confirmations and a nonempty next action before qualification can complete.
+Lynka requires the qualification confirmations and a concrete next action before it creates the Deal.
 
 <Warning>
 Do not use a lead as the final sales outcome. A lead can be qualified, lost or disqualified. The related deal is the record that carries a won or lost commercial outcome.
@@ -78,7 +78,7 @@ A close reason is part of the controlled close workflow where required. Closing 
 
 For won deals, Lynka uses the deal close value as the sales outcome. It does not treat invoice totals or payment totals as a replacement for the deal's commercial value. That distinction prevents installments, multiple invoices or later settlement activity from rewriting what the sale was worth when it closed.
 
-If a closed deal needs to return to active selling, use the controlled reopen action. The user needs `deal.reopen_closed` permission for that action.
+If a closed Deal needs to return to active selling, use the reopen action. Only users with permission to reopen closed Deals can do this.
 
 ## What each record answers
 

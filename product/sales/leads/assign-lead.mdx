@@ -15,7 +15,7 @@ On mobile, owner assignment is exposed through the lead card or action flow rath
 
 ## Permission required
 
-Assignment is controlled separately from normal editing. A user can have `lead.edit` and still be blocked from changing the owner if they do not have `lead.assign`.
+Assignment can be controlled separately from editing. A user may be able to edit a Lead but not change its owner.
 
 This is deliberate. Editing a phone number and changing who is responsible for a prospect are different actions.
 
@@ -23,7 +23,7 @@ This is deliberate. Editing a phone number and changing who is responsible for a
 
 Being the owner usually makes a lead part of the user's **Mine** scope, but record visibility can also come from team scope, workspace-wide access, role defaults, or an explicit access decision.
 
-Users with `lead.view_all` can see the broader workspace lead set allowed by the backend. Other users can be limited to records they own or records available through their permitted scope.
+Users whose role includes wider visibility can see Leads beyond their own records. Other users may be limited to records they own or records shared with their team.
 
 <Info>
 If a person can see a lead but cannot assign it, check action permissions. If they cannot see the lead at all, check area access and data scope first.
@@ -39,7 +39,7 @@ Lynka has a built in **Lead has no owner** automation and a separate **Lead need
 
 **The member is not available in the owner picker.** Confirm the person is an active workspace member and has the necessary access to Sales.
 
-**The assignment control is missing or disabled.** Check `lead.assign`, the user's role, and any user-specific permission override.
+**The assignment control is missing or disabled.** Ask the owner to check your role and any individual access settings for Lead assignment.
 
 **The owner changed but the record is still visible to the previous owner.** Visibility can come from team or workspace scope. Ownership is not the only access rule.
 

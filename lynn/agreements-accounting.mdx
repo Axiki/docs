@@ -1,0 +1,69 @@
+---
+title: "Lynn: AI accounting assistant for quotes and invoices"
+description: "Use Lynn for AI-assisted invoicing and quote preparation, review payments and supplier bills, and check accounting records before taking action."
+keywords: ["AI accounting assistant", "AI invoicing", "AI invoice assistant", "Lynka quotes", "supplier bills"]
+---
+
+Lynn can help find customer documents, summarize billing history, and prepare supported quote or invoice work from existing Lynka records. Review the invoice in Agreements before posting it. Use Accounting to inspect the resulting financial activity.
+
+## Draft a quote from an existing Deal
+
+Start from a specific Deal or customer. Ask Lynn to use the products and commercial details already recorded, then inspect the proposal before saving it.
+
+> Prepare a quote for the open Deal with [company]. Use the product lines and prices already on the Deal. Show me the customer, currency, quantities, discounts, tax treatment, validity date, and total before saving.
+
+Check the customer and currency first. Then verify every product, quantity, price, discount, tax line, validity date, and term. If a required value is missing, provide the correct detail or finish the quote in Agreements. Do not approve a guessed amount.
+
+After saving, use the Quote workflow to preview and send the offer. Follow the status and expiry shown in Lynka. See [create a quote](/product/agreements/quotes/create-quote) and [quote to cash](/workflows/quote-to-cash).
+
+## Prepare an invoice
+
+An invoice is the amount billed to a customer. It is separate from the Quote, Deal, payment, and inventory fulfillment records.
+
+Ask Lynn to draft an invoice from the accepted Quote or related Deal where the workflow supports it. Check line items, tax, currency, issue date, due date, and customer details in the invoice form. Saving an invoice does not record a payment.
+
+Free Forever includes unlimited quotes and invoices without a PDF watermark. Free users can also post invoices when they have the required permission. The full Accounting workspace and its reports remain paid. See [plans and capabilities](/workspace/plans) and [post an invoice](/product/agreements/invoices/post-invoice).
+
+## Check an invoice or payment
+
+Ask Lynn for the current status, amount due, or recent payment activity on a specific invoice. Open the invoice before acting on the answer.
+
+> Summarize the payment history for invoice [number]. Show the amount billed, cleared payments, refunds, remaining balance, and due date.
+
+Lynn can summarize records in Lynka, but it cannot verify cash received outside Lynka. If a customer says they paid, confirm the funds using your normal bank or cash process, then record the payment through the invoice workflow. A pending payment should not be treated as cleared. See [record an invoice payment](/product/agreements/invoices/record-payment).
+
+## Review supplier bills
+
+Lynn can help locate Bills, compare a Bill with purchase or receiving context, and prepare supported work. It cannot confirm that delivered goods match a supplier invoice unless the records contain that information and you review it.
+
+> Find unpaid supplier Bills due this month. Group them by supplier and show any related purchase order or goods receipt that is available.
+
+Before approving or paying a Bill, check the supplier, reference, currency, due date, lines, and related receiving record. Use the Accounting Payables workflow for approvals, posting, payment, or a correction. A Purchase Order, Goods Receipt, and supplier Bill describe different parts of a purchase.
+
+## Ask about journals and reports
+
+You can ask Lynn to find journal context, summarize receivables, or explain a figure in a report available to your account. Use a narrow question and open the report or source transaction to verify the answer.
+
+Examples:
+
+- “Show the journal activity for [account] this month and link the source transactions.”
+- “Which customer invoices remain partly paid, and what balance is still due?”
+- “Summarize the supplier balances due in the next two weeks.”
+- “Explain which invoices contribute to this A/R Aging total.”
+
+Lynn can describe recorded information. It does not choose tax treatment, approve an accounting policy, or replace the review of a finance professional. Use Lynka's accounting workflow to post, reverse, or correct financial records.
+
+## Keep the records connected
+
+The commercial sequence often looks like this:
+
+```mermaid
+flowchart LR
+    A[Deal] --> B[Quote]
+    B -->|accepted| C[Invoice]
+    C -->|posted| D[Accounting record]
+    C --> E[Payment]
+    C --> F[Fulfillment]
+```
+
+Each record answers a different question. A Deal records the opportunity, a Quote records the offer, an Invoice records the amount billed, a Payment records settlement, and Fulfillment records delivery of stocked items. Use [Lynn for invoicing](https://lynkacrm.com/lynn/invoicing) for the marketing overview and the [Agreements guide](/product/agreements/overview) for document steps.

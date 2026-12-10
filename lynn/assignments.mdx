@@ -1,35 +1,75 @@
 ---
 title: "Create reminders and recurring checks with Lynn"
-description: "Create a one-time reminder, a daily digest, or a record watch with Lynn. Learn what scheduled checks do and when they expire."
-keywords: ["Lynn assignments", "Lynka reminders", "daily digest", "record watch", "recurring checks"]
+description: "Learn what AI workflow automation with Lynn can do: schedule reminders, daily digests, and record watches, then review the results in Lynka."
+keywords: ["AI workflow automation", "Lynn assignments", "Lynka reminders", "daily digest", "record watch"]
 ---
 
-Assignments let Lynn bring work back to your attention later. They are reminders and checks, not autonomous business workflows: a scheduled assignment can review records and notify you, but it does not change a quote, invoice, lead, or other business record on its own.
+Assignments bring work back to your attention at a useful time. You can create a one-time reminder, ask Lynn for a daily digest, or watch a record or portfolio for a supported condition.
 
-## Choose an assignment type
+Lynn uses AI to set up these reminders and checks, then reports matching work and notifies you. Assignments do not edit quotes, invoices, leads, stock, or other business records. Lynka's scheduled Automation rules are configured separately.
 
-| Type | Use it for | Schedule and expiry |
+## AI-assisted workflow automation
+
+Use Lynn to schedule a one-time reminder, a recurring digest, or a watch for a supported record condition. Each assignment checks records and notifies you; you decide what to change.
+
+## Assignment types
+
+| Type | What it does | Timing |
 | --- | --- | --- |
-| One-time reminder | A call, review, or other action at a specific time | Runs once at the time you choose |
-| Daily digest | A regular summary of work that matches your request | Checks every 24 hours and expires after 30 days |
-| Record watch | A check for a change or condition on a selected record or portfolio | Checks on the available watch cadence, currently every 4 hours by default, and expires after 30 days |
+| Reminder | Brings a specific task back to you at the date and time you choose. | Runs once. |
+| Daily digest | Checks for work matching your request and sends a summary. | Checks every 24 hours and expires after 30 days. |
+| Record or portfolio watch | Checks a selected record or set of records for a supported condition or change. | The default watch cadence is every four hours. Watches expire after 30 days. |
 
-The available watch conditions depend on the assignment setup. Review the rule Lynn proposes before saving it.
+The available watch conditions depend on the records and options shown when you create the assignment. Read the proposed condition and cadence before saving it.
 
 ## Create an assignment
 
-Tell Lynn what to remind you about or what it should check, and when. Include the record, condition, timezone-sensitive time, and any useful filters.
+You can start from Lynn Chat or the **Assignments** view.
 
-Examples:
+<Steps>
+  <Step title="Describe the reminder or check">Name the record or business question. For a recurring check, describe the condition that should cause Lynn to notify you.</Step>
+  <Step title="Set the time or cadence">For a reminder, give a date and time. For a digest or watch, review the cadence and expiry Lynn proposes.</Step>
+  <Step title="Check notification preferences">Choose the notification options available to you. Delivery follows the workspace settings and the channels enabled for your account.</Step>
+  <Step title="Review and confirm">Check the target records, condition, schedule, timezone, and expiry. Confirm to create the assignment or cancel it if the details are wrong.</Step>
+</Steps>
 
-- “Remind me to call Jordan at Acme tomorrow at 10 a.m.”
-- “Every morning, summarize my deals with a close date in the next 14 days and no activity this week.”
-- “Watch this invoice and notify me if it becomes overdue or its status changes.”
+## Example assignments
 
-Review the proposed schedule, target, and notification details. Confirm to create the assignment or cancel if anything is wrong.
+### One-time reminder
 
-## Review or cancel
+> Remind me to call [contact] at [company] on [date] at 10 a.m. Use my workspace timezone and link the reminder to the open Deal if there is one.
 
-Open Lynn's **Assignments** view to review active assignments and their run history. Cancel an assignment when it is no longer useful. A daily digest or record watch expires after 30 days; create a new one if you still need it afterward.
+Check that the reminder points to the right person and date. If there are several contacts with the same name, specify the company or open the proposed record before confirming.
 
-Notifications follow the workspace notification settings. Assignment schedules are separate from [workspace automation](/workspace/automation), which evaluates configured business rules and workflows.
+### Daily digest
+
+> Every morning, summarize my open Deals with a close date in the next 14 days and no customer activity this week. Include the owner and the last recorded activity.
+
+The digest is a scheduled review. It does not create activities or change deal dates. Use the related records to decide who should follow up.
+
+### Record watch
+
+> Watch this invoice and notify me if its status changes or it becomes overdue. Check every four hours for the next 30 days.
+
+The watch reports a condition. It does not send a payment request or mark the invoice as paid.
+
+## Review history and cancel
+
+Open Lynn's **Assignments** view to see active schedules and their run history. Check the last run when a digest or watch did not produce the result you expected. The run history helps distinguish a schedule that has not run yet from a completed check with no matching records.
+
+Cancel an assignment when the work is finished or the condition no longer matters. A daily digest or record watch expires after 30 days. Create a new one if the same recurring review is still useful after expiry.
+
+## Notifications
+
+Assignments use the notification preferences available to your workspace. A reminder can be configured to notify you at its scheduled time. Daily digests and watch alerts notify you when a scheduled check has a result according to the options shown when you create the assignment.
+
+If you did not receive an alert, open Assignments first and check the run history. Then check Lynka's notification settings and the device or channel you selected. See [Lynn notifications](/lynn/notifications).
+
+## Assignments and workspace automation
+
+Lynn Assignments and Teams Automation Schedules are different features.
+
+- **Lynn Assignments** create a personal reminder or scheduled review. They return information to you and leave business records unchanged.
+- **Workspace automation** evaluates configured rules and schedules in Lynka. The available actions depend on the specific rule and workspace access.
+
+See [workspace automation](/workspace/automation) for rules and scheduled processes. To review work that already needs attention, use [Priorities](/lynn/priorities).

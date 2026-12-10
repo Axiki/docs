@@ -5,11 +5,11 @@ description: "Fix common Lynka LeadGen problems including missing access, disabl
 keywords: ["LeadGen not working", "LeadGen run disabled", "LeadGen no results", "LeadGen credits missing", "LeadGen failed", "duplicate leads"]
 ---
 
-Use the symptom to decide where to look. LeadGen can fail at access, capacity, targeting, provider execution, or the later CRM handoff.
+Use the symptom to decide where to look. A search may be unavailable because of access or credits, return no results because of its targeting, or need review before prospects are added to Sales.
 
 ## I cannot see LeadGen
 
-LeadGen is available on Free Forever as well as paid plans. It has separate run access from ordinary Marketing campaign access.
+LeadGen is available on Free Forever as well as paid plans. Your permission to run a search is separate from access to Marketing campaigns.
 
 If another user can see LeadGen and you cannot, compare user-level product access and role permissions.
 
@@ -19,10 +19,10 @@ This usually means the view is available but the run requirement is not.
 
 Check:
 
-1. workspace access state
-2. `lead_gen.run` permission
-3. remaining LeadGen credits
-4. whether the backend has already consumed the last available capacity in another run
+1. Confirm that the right workspace is open.
+2. Ask the workspace owner to check that your role can run LeadGen.
+3. Check the available LeadGen credits.
+4. Refresh the page in case another workspace member used the remaining credits.
 
 Free includes 3 LeadGen credits once, and Free users can buy additional credit top-ups. Pro includes 15 credits each month and Teams includes 50; both paid allowances renew monthly. Purchased top-ups are separate from plan-included credits. See [LeadGen credits and top-ups](/leadgen/credits).
 
@@ -30,19 +30,15 @@ Free includes 3 LeadGen credits once, and Free users can buy additional credit t
 
 Review geography, industry, and search terms. A very narrow combination can legitimately return nothing.
 
-The backend finalization path treats a run finalized with `no_results` as refundable when it had been charged and had not already been refunded.
+If Lynka marks a charged run complete with no results, eligible credits are restored. Check the run status and balance before retrying.
 
 ## The run failed
 
-Do not immediately submit several replacement runs. First check whether the failed run has finalized and whether the charged capacity was restored.
-
-Failed and canceled runs are also refundable under the current backend finalization logic.
+Do not immediately submit several replacement searches. Check whether the run has finished and whether eligible credits were restored. Charged credits for failed or canceled runs are eligible for restoration.
 
 ## The balance looks stale
 
-Refresh the LeadGen state. The backend balance is authoritative.
-
-If the mismatch persists, keep the run ID and report the problem so the charge source, charged amount, and refund timestamp can be checked.
+Refresh LeadGen and check the status of your latest search. If the balance still looks wrong, contact Support with the approximate run time, visible status, and balance shown in your account.
 
 ## The same company already exists in Sales
 

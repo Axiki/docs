@@ -26,7 +26,7 @@ The builder calculates line totals from quantity times unit cost, then combines 
 
 ## Currency and base amounts
 
-If the purchase order uses a currency different from the workspace base currency, Lynka resolves an FX snapshot for base-currency reporting. The builder stores base amount fields when the supported backend columns are available.
+If the Purchase Order uses a currency different from the workspace base currency, keep the order amounts in the supplier's currency. Lynka uses the configured exchange rate to present a base-currency view for reporting.
 
 Do not manually convert line costs into the base currency and then label the PO with the foreign currency. Keep the transaction amount in its real currency and let the FX layer preserve the base-currency view.
 

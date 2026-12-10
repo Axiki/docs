@@ -1,0 +1,47 @@
+---
+title: "Troubleshoot the Lynka CRM MCP server"
+description: "Fix Lynka CRM MCP connection, OAuth, missing tool, permission, confirmation, and request errors in an external AI client."
+keywords: ["CRM MCP server troubleshooting", "Lynka MCP OAuth error", "MCP tools missing", "AI agent CRM tool error"]
+---
+
+Use the returned error and current client state to locate the problem. Avoid repeatedly submitting a write call when you do not know whether the first request completed.
+
+## The client cannot connect
+
+1. Check the endpoint: `https://api.lynkacrm.com/mcp`.
+2. Confirm the client supports remote MCP over Streamable HTTP and OAuth 2.1.
+3. Restart the OAuth flow and sign in to the intended Lynka account.
+4. Approve the authorization request only after checking the client and account.
+5. Check the client's connection status and logs for the HTTP or JSON-RPC error.
+
+If the client asks for manual OAuth registration values, use the current instructions on [Lynka Developers](https://lynkacrm.com/developers). Do not enter your Lynka password as a client secret.
+
+## Authentication succeeds but no tools appear
+
+Initialize the MCP session and then refresh the tool catalog with `tools/list`. Check that the client is still using the same account and workspace. The returned tools depend on the user's product access and permissions, so two accounts may see different catalogs.
+
+If an expected area is missing, verify that the user can open that area in Lynka. Ask the workspace owner to check plan access and user permissions.
+
+## A tool name or argument is rejected
+
+Refresh the catalog and copy the exact tool name and input shape. Tool names and schemas may change by release or differ across workspaces. Check required fields, types, and allowed values in that tool's `inputSchema`.
+
+Do not guess a tool name from its business area. Use the [MCP tool reference](/mcp/tool-reference) for request format and the authenticated catalog for the operation details.
+
+## A write asks for confirmation
+
+Review the operation and target record in the client. Complete the confirmation flow if the values are correct. If your client cannot display or complete the confirmation, cancel the request and perform the action through Lynka.
+
+Before retrying, open the source record in Lynka to check whether the action already succeeded.
+
+## Lynka rejects a permission
+
+The user who authorized the connection must have access to the workspace, product area, record, and action. Ask the owner or administrator to review the user's role and record scope. Reconnect after access changes if the client still shows an old catalog.
+
+## A request reaches a usage limit
+
+Lynka limits MCP usage at the workspace level. Read the server response for the current retry timing. Do not retry continuously while the limit is active.
+
+## Disconnect a client you no longer trust
+
+Remove the Lynka server in the AI client's connector settings. If available, revoke that client's authorization in Lynka as well. Contact the workspace owner if you see a connection or action you do not recognize.

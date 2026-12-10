@@ -1,38 +1,1091 @@
 ---
-title: "Discover Lynka MCP tools and confirm actions"
-description: "Use MCP tool discovery as the complete live reference for Lynka tools. Understand catalog filtering, read and write behavior, permissions, and confirmations."
-keywords: ["Lynka MCP tools", "tools/list", "tools/call", "MCP tool permissions", "MCP confirmations"]
+title: "Lynka CRM MCP server: tools and parameters"
+description: "Reference the Lynka CRM MCP tools, parameters, examples, access requirements, and confirmation behavior available to AI agents."
+keywords: ["CRM MCP server tools", "Lynka CRM MCP parameters", "CRM for AI agents", "MCP tools/list", "MCP tools/call"]
 ---
 
-## The live catalog is the tool reference
+Lynka's external MCP catalog is discovered after authentication. The names and argument schemas returned by `tools/list` for your connection are authoritative. Workspace access, enabled modules, and the user's permissions affect what the connection can see and do.
 
-After authentication, ask the MCP client to list Lynka's tools. MCP's `tools/list` response contains the available tool names, descriptions, input schemas, and any annotations supplied for that connection. It is the complete current reference for the authenticated user and workspace.
+The catalog below documents the **43 tool definitions available in the connected external-client integration used to prepare this reference**. Other MCP clients and workspaces may receive a different list. Lynka's ChatGPT integration has a separate catalog. Use the authenticated `tools/list` response for the client you are connecting.
 
-The catalog is filtered. It can vary by workspace, product access, user permissions, and Lynka release. A tool described in general integration material may not appear for your connection. Do not treat internal Lynn capabilities or every tool declared by Lynka as publicly available MCP tools.
+Lynka CRM can serve as a CRM for AI agents through MCP. Lynn is the built-in AI business assistant; its actions and ChatGPT-specific workspace panels are separate from the external MCP catalog. See [Lynn](/lynn/overview) for those workflows.
 
-For the public integration contract, see [Lynka's OpenAPI document](https://lynkacrm.com/openapi.json), [API permissions reference](https://lynkacrm.com/api-permissions.json), and [developer information](https://lynkacrm.com/developers). Those pages describe the public integration surface; the authenticated `tools/list` result tells you what your client can call now.
+## Discover the current catalog
 
-## Tool call sequence
+After the client initializes the MCP session, list the tools:
 
-Use the tool names and JSON input schema returned by `tools/list`. A client sends a tool invocation with MCP's `tools/call` method and the selected tool name and arguments. Do not reuse guessed names or arguments from a different workspace or an older example.
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 2,
+  "method": "tools/list",
+  "params": {}
+}
+```
 
-At a high level, the available tools cover user-facing Lynka work such as:
+For each returned tool, use its exact `name`, `description`, `inputSchema`, and annotations. Do not send fields that are absent from the schema. A parameter marked as optional can be omitted.
 
-- Finding and reviewing CRM records and business activity.
-- Preparing supported changes to sales, agreements, inventory, purchasing, finance, support, and marketing records.
-- Reading selected reports or workspace information.
-- Using LeadGen where enabled and where the account has credits.
+## Call a tool
 
-This is a description of product areas, not a promise that every category or action is available to every connection. The live catalog provides the exact operations and fields.
+This example calls `lynka_get_me`, if it appears in your connection's catalog:
 
-## Permissions and confirmation
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 3,
+  "method": "tools/call",
+  "params": {
+    "name": "lynka_get_me",
+    "arguments": {}
+  }
+}
+```
 
-Lynka checks the authenticated user's active workspace membership and permissions when a tool is called. A tool appearing in the catalog does not bypass record scope or action permissions.
+A successful call returns the MCP result envelope. The following shows its shape, not a Lynka record or a guaranteed set of fields:
 
-Read-only calls return the information the user is allowed to see. For sensitive write calls, Lynka may require an explicit confirmation before applying the change. Review the target record, values, and effect shown by the client. Confirm only when they are correct. If a call returns a confirmation request, complete that confirmation in the client flow; do not repeat the write as a way to skip it.
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 3,
+  "result": {
+    "content": [
+      { "type": "text", "text": "<tool-specific result>" }
+    ],
+    "structuredContent": {
+      "<tool-specific-field>": "<value>"
+    }
+  }
+}
+```
 
-Lynka also applies workspace usage limits to MCP calls. If a limit is reached, the response explains that the request cannot continue and when usage becomes available again. Do not place credentials or authorization tokens in tool arguments.
+Use the result from your connection as the source of truth. If the client reports an error, read it before retrying. Check the target record before repeating a write whose outcome is uncertain.
 
-## MCP and Lynn are different interfaces
+## Authentication, permissions, and confirmation
 
-Lynn is Lynka's built-in assistant and has its own chat, Priorities, and Assignments. MCP lets an external AI client discover and call the tools exposed to its authorized Lynka connection. A similar business outcome does not mean the two have identical tools, prompts, usage, or confirmation screens. See [Lynn's supported actions](/lynn/chat-and-actions) for the in-product assistant.
+- Connect to `https://api.lynkacrm.com/mcp` over Streamable HTTP and complete Lynka's OAuth sign-in. See [connect an MCP client](/mcp/connect).
+- Every call runs as the Lynka user who authorized the connection. Lynka applies that user's active workspace, record visibility, and action permissions.
+- Read tools return only records the connected user can access. Write tools require the applicable create, edit, or lifecycle permission.
+- Follow the current tool annotations and your client's confirmation UI. If confirmation is requested, review the operation and record before confirming. Do not retry the same write to avoid confirmation.
+- `lynka_mark_deal_won` and `lynka_mark_deal_lost` require `confirmed_by_user: true` only after the user explicitly confirms the exact outcome.
+- Creating a deal requires a qualified lead. Creating a quote creates a draft and does not send it.
+- A confirmation is not a manager approval. See [permissions and confirmations](/mcp/permissions-and-confirmations).
+
+Parameter names and types below come from the exposed tool definitions. Values in angle brackets are placeholders; numeric quote and deal values are illustrative. Tool-specific response fields can vary, so examples show arguments rather than invented CRM records.
+
+Some values depend on workspace configuration. For a stage, call `lynka_list_deal_stages` and use one of the returned active stages. For a report, call `lynka_list_reports`, then `lynka_describe_report` before choosing filters or groupings. Use the live schema for allowed status values and fields inside `patch` objects.
+
+### Workspace and discovery
+
+<AccordionGroup>
+  <Accordion title="`lynka_get_me`">
+
+Return the identity and workspace access context for the connected Lynka user.
+
+**Parameters**
+
+_No arguments._
+
+**Example arguments**
+
+```json
+{}
+```
+
+**Access** Requires an authenticated Lynka connection. Returns information about that connection.
+
+  </Accordion>
+  <Accordion title="`lynka_search_crm`">
+
+Search across leads, deals, customers, contacts, quotes and invoices the connected user is allowed to see.
+
+**Parameters**
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `limit_per_type` | `number` | No | Maximum matches per record type. |
+| `query` | `string` | Yes | Name, company, email, quote/invoice number, or other CRM search text. |
+
+**Example arguments**
+
+```json
+{"query":"<company, contact, deal, quote, or invoice>"}
+```
+
+**Access** Requires access to the relevant workspace and product area. Results are limited to records visible to the connected user.
+
+  </Accordion>
+  <Accordion title="`lynka_get_daily_focus`">
+
+Return overdue/today activities, deals closing soon, and overdue invoices visible to the user.
+
+**Parameters**
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `days_ahead` | `number` | No | How many days ahead to include for deal close dates. |
+| `limit` | `number` | No | Maximum rows per section. |
+
+**Example arguments**
+
+```json
+{"days_ahead":7,"limit":10}
+```
+
+**Access** Requires access to the relevant workspace and product area. Results are limited to records visible to the connected user.
+
+  </Accordion>
+  <Accordion title="`lynka_get_pipeline_summary`">
+
+Summarize visible open deals by stage and currency, including weighted pipeline and near-term closes.
+
+**Parameters**
+
+_No arguments._
+
+**Example arguments**
+
+```json
+{}
+```
+
+**Access** Requires access to the relevant workspace and product area. Results are limited to records visible to the connected user.
+
+  </Accordion>
+  <Accordion title="`lynka_list_team_members`">
+
+List active workspace members for selecting an owner or assignee.
+
+**Parameters**
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `limit` | `number` | No | Maximum results. |
+| `query` | `string` | No | Optional name or email search. |
+
+**Example arguments**
+
+```json
+{"query":"<name>","limit":20}
+```
+
+**Access** Requires access to the relevant workspace and product area. Results are limited to records visible to the connected user.
+
+  </Accordion>
+  <Accordion title="`lynka_list_deal_stages`">
+
+List active deal stages configured in this Lynka workspace.
+
+**Parameters**
+
+_No arguments._
+
+**Example arguments**
+
+```json
+{}
+```
+
+**Access** Requires access to the relevant workspace and product area. Results are limited to records visible to the connected user.
+
+  </Accordion>
+</AccordionGroup>
+
+### Leads
+
+<AccordionGroup>
+  <Accordion title="`lynka_list_leads`">
+
+List or search leads visible to the connected user.
+
+**Parameters**
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `city` | `string` | No | Optional city. |
+| `industry` | `string` | No | Optional industry. |
+| `limit` | `number` | No | Maximum results. |
+| `owner_id` | `string` | No | Optional owner profile id. |
+| `priority` | `string` | No | Optional priority. |
+| `query` | `string` | No | Optional search across lead name, company and contact. |
+| `status` | `string` | No | Optional lead status. |
+
+**Example arguments**
+
+```json
+{"query":"<company or contact>","status":"<status>","limit":20}
+```
+
+**Access** Requires access to the relevant workspace and product area. Results are limited to records visible to the connected user.
+
+  </Accordion>
+  <Accordion title="`lynka_get_lead`">
+
+Get one lead by ID when the connected user can view it.
+
+**Parameters**
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `lead_id` | `string` | Yes | Lead id. |
+
+**Example arguments**
+
+```json
+{"lead_id":"<lead-id>"}
+```
+
+**Access** Requires access to the relevant workspace and product area. Results are limited to records visible to the connected user.
+
+  </Accordion>
+  <Accordion title="`lynka_create_lead`">
+
+Create a manual lead. Lynka checks for duplicates and verifies that the user can create leads.
+
+**Parameters**
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `city` | `string` | No | City. |
+| `company_name` | `string` | Yes | Company name. |
+| `email` | `string` | No | Contact email. |
+| `estimated_value` | `number` | No | Estimated lead value. |
+| `first_name` | `string` | No | Contact first name. |
+| `industry` | `string` | No | Industry. |
+| `job_title` | `string` | No | Contact job title. |
+| `last_name` | `string` | No | Contact last name. |
+| `notes` | `string` | No | Lead notes. |
+| `owner_id` | `string` | No | Optional owner profile id. |
+| `phone` | `string` | No | Contact phone. |
+| `priority` | `string` | No | low, medium, high, or urgent. |
+| `source_category` | `string` | No | Source category. |
+| `source_detail` | `string` | No | Human-readable source detail. |
+| `tags` | `Array<string>` | No | Tags. |
+| `website` | `string` | No | Company website. |
+
+**Example arguments**
+
+```json
+{"company_name":"<company-name>","first_name":"<first-name>","last_name":"<last-name>","email":"<email>"}
+```
+
+**Access** Requires lead creation access. Lynka checks for duplicates.
+
+  </Accordion>
+  <Accordion title="`lynka_update_lead`">
+
+Update supported lead fields.
+
+**Parameters**
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `lead_id` | `string` | Yes | Lead id. |
+| `patch` | `object` | Yes | Fields to update. |
+
+**Example arguments**
+
+```json
+{"lead_id":"<lead-id>","patch":{"city":"<city>"}}
+```
+
+**Access** Requires permission to edit the lead. Lynka also checks workspace membership, record visibility, and field validation.
+
+  </Accordion>
+  <Accordion title="`lynka_update_lead_status`">
+
+Move a lead through Lynka's lifecycle. Lost/disqualified leads cannot be reopened through this tool.
+
+**Parameters**
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `cascade_open_deals` | `boolean` | No | Cascade closure to open deals where supported. |
+| `lead_id` | `string` | Yes | Lead id. |
+| `note` | `string` | No | Reason or status note. |
+| `status` | `string` | Yes | Target lead status. |
+
+**Example arguments**
+
+```json
+{"lead_id":"<lead-id>","status":"<status-supported-by-workspace>","note":"<reason>"}
+```
+
+**Access** Requires permission to update the lead. Lynka validates lifecycle changes; this tool cannot reopen lost or disqualified leads.
+
+  </Accordion>
+  <Accordion title="`lynka_list_lead_notes`">
+
+List internal notes for a lead.
+
+**Parameters**
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `lead_id` | `string` | Yes | Lead id. |
+| `limit` | `number` | No | Maximum notes. |
+
+**Example arguments**
+
+```json
+{"lead_id":"<lead-id>","limit":20}
+```
+
+**Access** Requires access to the relevant workspace and product area. Results are limited to records visible to the connected user.
+
+  </Accordion>
+  <Accordion title="`lynka_add_lead_note`">
+
+Add an internal Lynka note to a lead.
+
+**Parameters**
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `body` | `string` | Yes | Internal note text. |
+| `lead_id` | `string` | Yes | Lead id. |
+
+**Example arguments**
+
+```json
+{"lead_id":"<lead-id>","body":"<note text>"}
+```
+
+**Access** Requires permission to add notes to the lead. Lynka also checks workspace membership and record visibility.
+
+  </Accordion>
+</AccordionGroup>
+
+### Deals
+
+<AccordionGroup>
+  <Accordion title="`lynka_list_deals`">
+
+List or search deals visible to the connected user.
+
+**Parameters**
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `expected_close_from` | `string` | No | Earliest expected close date. |
+| `expected_close_to` | `string` | No | Latest expected close date. |
+| `limit` | `number` | No | Maximum results. |
+| `max_expected_amount` | `number` | No | Maximum expected value. |
+| `min_expected_amount` | `number` | No | Minimum expected value. |
+| `outcome` | `string` | No | Optional outcome. |
+| `owner_id` | `string` | No | Optional owner profile id. |
+| `query` | `string` | No | Optional deal title search. |
+| `stage` | `string` | No | Optional stage base code. |
+
+**Example arguments**
+
+```json
+{"query":"<deal-title>","stage":"<stage-code>","limit":20}
+```
+
+**Access** Requires access to the relevant workspace and product area. Results are limited to records visible to the connected user.
+
+  </Accordion>
+  <Accordion title="`lynka_get_deal`">
+
+Get one deal by ID when it is visible to the connected user.
+
+**Parameters**
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `deal_id` | `string` | Yes | Deal id. |
+
+**Example arguments**
+
+```json
+{"deal_id":"<deal-id>"}
+```
+
+**Access** Requires access to the relevant workspace and product area. Results are limited to records visible to the connected user.
+
+  </Accordion>
+  <Accordion title="`lynka_create_deal`">
+
+Create an open deal for an existing qualified lead.
+
+**Parameters**
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `currency` | `string` | No | ISO currency code. |
+| `expected_amount` | `number` | No | Expected deal value. |
+| `expected_close_date` | `string` | No | Expected close date YYYY-MM-DD. |
+| `lead_id` | `string` | Yes | Qualified lead id. |
+| `owner_id` | `string` | No | Optional owner profile id. |
+| `probability` | `number` | No | Win probability percentage. |
+| `stage` | `string` | No | Active stage base code. |
+| `tags` | `Array<string>` | No | Deal tags. |
+| `title` | `string` | Yes | Deal title. |
+
+**Example arguments**
+
+```json
+{"lead_id":"<qualified-lead-id>","title":"<deal-title>","currency":"USD","expected_amount":1200}
+```
+
+**Access** Requires deal creation access and an existing qualified lead.
+
+  </Accordion>
+  <Accordion title="`lynka_update_deal`">
+
+Update ordinary deal fields without closing the deal.
+
+**Parameters**
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `deal_id` | `string` | Yes | Deal id. |
+| `patch` | `object` | Yes | Allowed deal fields. |
+
+**Example arguments**
+
+```json
+{"deal_id":"<deal-id>","patch":{"expected_close_date":"<YYYY-MM-DD>"}}
+```
+
+**Access** Requires permission to edit the deal. Lynka checks workspace membership, record visibility, and field validation.
+
+  </Accordion>
+  <Accordion title="`lynka_move_deal_stage`">
+
+Move an open deal to an active non-terminal pipeline stage.
+
+**Parameters**
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `deal_id` | `string` | Yes | Deal id. |
+| `stage` | `string` | Yes | Active stage base code. |
+
+**Example arguments**
+
+```json
+{"deal_id":"<deal-id>","stage":"<active-stage-code>"}
+```
+
+**Access** Requires permission to move the deal to an active stage.
+
+  </Accordion>
+  <Accordion title="`lynka_mark_deal_won`">
+
+Mark a deal as Won after the user explicitly confirms that action.
+
+**Parameters**
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `amount` | `number` | No | Actual won amount. |
+| `confirmed_by_user` | `boolean` | Yes | Required explicit human confirmation for this consequential action. |
+| `currency` | `string` | No | ISO currency code. |
+| `deal_id` | `string` | Yes | Deal id. |
+| `note` | `string` | No | Closing note. |
+
+**Example arguments**
+
+```json
+{"deal_id":"<deal-id>","confirmed_by_user":true,"amount":1200,"currency":"USD"}
+```
+
+**Access** Requires access to close the deal and explicit human confirmation. Set `confirmed_by_user` to `true` only after the user confirms the specific Won action.
+
+  </Accordion>
+  <Accordion title="`lynka_mark_deal_lost`">
+
+Mark a deal as Lost after the user explicitly confirms that action.
+
+**Parameters**
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `confirmed_by_user` | `boolean` | Yes | Required explicit human confirmation for this consequential action. |
+| `deal_id` | `string` | Yes | Deal id. |
+| `note` | `string` | No | Closing note. |
+| `reason` | `string` | Yes | Loss reason. |
+
+**Example arguments**
+
+```json
+{"deal_id":"<deal-id>","confirmed_by_user":true,"reason":"<confirmed loss reason>"}
+```
+
+**Access** Requires access to close the deal and explicit human confirmation. Set `confirmed_by_user` to `true` only after the user confirms the specific Lost action.
+
+  </Accordion>
+</AccordionGroup>
+
+### Activities
+
+<AccordionGroup>
+  <Accordion title="`lynka_list_activities`">
+
+List scheduled CRM activities/tasks visible to the connected user.
+
+**Parameters**
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `due_from` | `string` | No | Earliest due timestamp/date. |
+| `due_to` | `string` | No | Latest due timestamp/date. |
+| `entity_id` | `string` | No | Optional linked record id. |
+| `entity_type` | `string` | No | Optional linked entity type. |
+| `limit` | `number` | No | Maximum results. |
+| `status` | `string` | No | Optional status. |
+
+**Example arguments**
+
+```json
+{"entity_type":"lead","entity_id":"<lead-id>","status":"<status>","limit":20}
+```
+
+**Access** Requires access to the relevant workspace and product area. Results are limited to records visible to the connected user.
+
+  </Accordion>
+  <Accordion title="`lynka_create_activity`">
+
+Create a call, email, meeting, follow-up or task linked to a Lynka record.
+
+**Parameters**
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `activity_type` | `string` | Yes | call, email, meeting, follow_up, or task. |
+| `assigned_to` | `string` | No | Optional assignee profile id. |
+| `due_at` | `string` | Yes | Due date/time as ISO 8601. |
+| `duration_minutes` | `number` | No | Optional duration in minutes. |
+| `entity_id` | `string` | Yes | Linked record id. |
+| `entity_type` | `string` | Yes | lead, opportunity, quote, invoice, customer, or contact. |
+| `is_all_day` | `boolean` | No | Whether this is an all-day activity. |
+| `note` | `string` | No | Optional note. |
+| `priority` | `string` | No | low, medium, high, or urgent. |
+| `summary` | `string` | Yes | Short activity summary. |
+
+**Example arguments**
+
+```json
+{"activity_type":"follow_up","entity_type":"lead","entity_id":"<lead-id>","summary":"<next step>","due_at":"<ISO-8601 timestamp>"}
+```
+
+**Access** Requires permission to create activities and access to the linked record.
+
+  </Accordion>
+  <Accordion title="`lynka_complete_activity`">
+
+Mark a scheduled activity complete.
+
+**Parameters**
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `activity_id` | `string` | Yes | Activity id. |
+| `note` | `string` | No | Optional completion note. |
+
+**Example arguments**
+
+```json
+{"activity_id":"<activity-id>","note":"<completion note>"}
+```
+
+**Access** Requires permission to update the activity and access to its linked record.
+
+  </Accordion>
+  <Accordion title="`lynka_reschedule_activity`">
+
+Move an activity to a new due date/time.
+
+**Parameters**
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `activity_id` | `string` | Yes | Activity id. |
+| `due_at` | `string` | Yes | New due timestamp as ISO 8601. |
+
+**Example arguments**
+
+```json
+{"activity_id":"<activity-id>","due_at":"<new ISO-8601 timestamp>"}
+```
+
+**Access** Requires permission to update the activity and access to its linked record.
+
+  </Accordion>
+</AccordionGroup>
+
+### Customers
+
+<AccordionGroup>
+  <Accordion title="`lynka_list_customers`">
+
+List or search customer records the connected user can view.
+
+**Parameters**
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `limit` | `number` | No | Maximum results. |
+| `query` | `string` | No | Optional company/name/email search. |
+| `status` | `string` | No | Optional status. |
+
+**Example arguments**
+
+```json
+{"query":"<company name>","status":"<status>","limit":20}
+```
+
+**Access** Requires access to the relevant workspace and product area. Results are limited to records visible to the connected user.
+
+  </Accordion>
+  <Accordion title="`lynka_get_customer`">
+
+Get one customer record.
+
+**Parameters**
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `customer_id` | `string` | Yes | Customer id. |
+
+**Example arguments**
+
+```json
+{"customer_id":"<customer-id>"}
+```
+
+**Access** Requires access to the relevant workspace and product area. Results are limited to records visible to the connected user.
+
+  </Accordion>
+  <Accordion title="`lynka_create_customer`">
+
+Create a customer record.
+
+**Parameters**
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `city` | `string` | No | City. |
+| `company_name` | `string` | Yes | Company name. |
+| `country_code` | `string` | No | ISO country code. |
+| `display_name` | `string` | No | Display name. |
+| `industry` | `string` | No | Industry. |
+| `legal_name` | `string` | No | Legal name. |
+| `owner_id` | `string` | No | Optional owner profile id. |
+| `primary_email` | `string` | No | Primary email. |
+| `primary_phone` | `string` | No | Primary phone. |
+| `status` | `string` | No | Customer status. |
+| `website` | `string` | No | Website. |
+
+**Example arguments**
+
+```json
+{"company_name":"<company-name>","primary_email":"<email>","city":"<city>"}
+```
+
+**Access** Requires permission to create customers.
+
+  </Accordion>
+  <Accordion title="`lynka_update_customer`">
+
+Update supported fields on a customer record.
+
+**Parameters**
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `customer_id` | `string` | Yes | Customer id. |
+| `patch` | `object` | Yes | Customer fields to update. |
+
+**Example arguments**
+
+```json
+{"customer_id":"<customer-id>","patch":{"city":"<city>"}}
+```
+
+**Access** Requires permission to edit customers.
+
+  </Accordion>
+</AccordionGroup>
+
+### Contacts
+
+<AccordionGroup>
+  <Accordion title="`lynka_list_contacts`">
+
+List or search contact records the connected user can view.
+
+**Parameters**
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `limit` | `number` | No | Maximum results. |
+| `query` | `string` | No | Optional name/email/phone search. |
+| `status` | `string` | No | Optional status. |
+
+**Example arguments**
+
+```json
+{"query":"<name, email, or phone>","limit":20}
+```
+
+**Access** Requires access to the relevant workspace and product area. Results are limited to records visible to the connected user.
+
+  </Accordion>
+  <Accordion title="`lynka_get_contact`">
+
+Get one contact record.
+
+**Parameters**
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `contact_id` | `string` | Yes | Contact id. |
+
+**Example arguments**
+
+```json
+{"contact_id":"<contact-id>"}
+```
+
+**Access** Requires access to the relevant workspace and product area. Results are limited to records visible to the connected user.
+
+  </Accordion>
+  <Accordion title="`lynka_create_contact`">
+
+Create a contact record.
+
+**Parameters**
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `department` | `string` | No | Department. |
+| `email` | `string` | No | Email. |
+| `first_name` | `string` | No | First name. |
+| `job_title` | `string` | No | Job title. |
+| `last_name` | `string` | No | Last name. |
+| `mobile` | `string` | No | Mobile. |
+| `owner_id` | `string` | No | Optional owner profile id. |
+| `phone` | `string` | No | Phone. |
+| `status` | `string` | No | Contact status. |
+
+**Example arguments**
+
+```json
+{"first_name":"<first-name>","last_name":"<last-name>","email":"<email>"}
+```
+
+**Access** Requires permission to create contacts.
+
+  </Accordion>
+  <Accordion title="`lynka_update_contact`">
+
+Update supported fields on a contact record.
+
+**Parameters**
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `contact_id` | `string` | Yes | Contact id. |
+| `patch` | `object` | Yes | Contact fields to update. |
+
+**Example arguments**
+
+```json
+{"contact_id":"<contact-id>","patch":{"job_title":"<job-title>"}}
+```
+
+**Access** Requires permission to edit contacts.
+
+  </Accordion>
+</AccordionGroup>
+
+### Quotes
+
+<AccordionGroup>
+  <Accordion title="`lynka_list_quotes`">
+
+List/search quotes, optionally including line items.
+
+**Parameters**
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `include_items` | `boolean` | No | Include quote line items. |
+| `lead_id` | `string` | No | Optional lead id. |
+| `limit` | `number` | No | Maximum results. |
+| `max_total` | `number` | No | Maximum quote total. |
+| `min_total` | `number` | No | Minimum quote total. |
+| `opportunity_id` | `string` | No | Optional deal id. |
+| `query` | `string` | No | Optional title/quote-number/customer search. |
+| `status` | `string` | No | Optional quote status. |
+
+**Example arguments**
+
+```json
+{"query":"<quote number or customer>","include_items":true,"limit":20}
+```
+
+**Access** Requires access to the relevant workspace and product area. Results are limited to records visible to the connected user.
+
+  </Accordion>
+  <Accordion title="`lynka_get_quote`">
+
+Get a quote and its line items by id.
+
+**Parameters**
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `quote_id` | `string` | Yes | Quote id. |
+
+**Example arguments**
+
+```json
+{"quote_id":"<quote-id>"}
+```
+
+**Access** Requires access to the relevant workspace and product area. Results are limited to records visible to the connected user.
+
+  </Accordion>
+  <Accordion title="`lynka_create_quote_draft`">
+
+Create a draft quote linked to an existing qualified lead and deal. This does not send the quote.
+
+**Parameters**
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `currency` | `string` | Yes | ISO currency code. |
+| `items` | `Array<object>` | Yes | Quote lines. Each line requires `name`, `quantity`, and `unit_price`; `description` and `product_id` are optional. |
+| `lead_id` | `string` | Yes | Qualified lead id. |
+| `notes` | `string` | No | Quote notes. |
+| `opportunity_id` | `string` | Yes | Deal id. |
+| `title` | `string` | Yes | Quote title. |
+| `valid_until` | `string` | No | Validity date YYYY-MM-DD. |
+
+**Example arguments**
+
+```json
+{"lead_id":"<qualified-lead-id>","opportunity_id":"<deal-id>","title":"<quote-title>","currency":"USD","items":[{"name":"<line-name>","quantity":1,"unit_price":100}]}
+```
+
+**Access** Requires quote creation access and an existing qualified lead and deal. Creates a draft; it does not send the quote.
+
+  </Accordion>
+</AccordionGroup>
+
+### Invoices
+
+<AccordionGroup>
+  <Accordion title="`lynka_list_invoices`">
+
+List/search invoices with overdue and amount filters.
+
+**Parameters**
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `due_from` | `string` | No | Earliest due date. |
+| `due_to` | `string` | No | Latest due date. |
+| `limit` | `number` | No | Maximum results. |
+| `min_amount_due` | `number` | No | Minimum outstanding amount. |
+| `opportunity_id` | `string` | No | Optional deal id. |
+| `overdue` | `boolean` | No | Only overdue invoices when true. |
+| `query` | `string` | No | Optional invoice/customer/deal search. |
+| `quote_id` | `string` | No | Optional quote id. |
+| `status` | `string` | No | Optional invoice status. |
+
+**Example arguments**
+
+```json
+{"overdue":true,"limit":20}
+```
+
+**Access** Requires access to the relevant workspace and product area. Results are limited to records visible to the connected user.
+
+  </Accordion>
+  <Accordion title="`lynka_get_invoice`">
+
+Get one invoice by id.
+
+**Parameters**
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `invoice_id` | `string` | Yes | Invoice id. |
+
+**Example arguments**
+
+```json
+{"invoice_id":"<invoice-id>"}
+```
+
+**Access** Requires access to the relevant workspace and product area. Results are limited to records visible to the connected user.
+
+  </Accordion>
+</AccordionGroup>
+
+### Products
+
+<AccordionGroup>
+  <Accordion title="`lynka_list_products`">
+
+List/search Lynka products and services.
+
+**Parameters**
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `active` | `boolean` | No | Optional active state. |
+| `category` | `string` | No | Optional category. |
+| `item_type` | `string` | No | service, stocked or non_stocked. |
+| `limit` | `number` | No | Maximum results. |
+| `reorder_state` | `string` | No | Optional stock state: out or negative. |
+| `search` | `string` | No | Product name, SKU, barcode or brand. |
+
+**Example arguments**
+
+```json
+{"search":"<name, SKU, barcode, or brand>","active":true,"limit":20}
+```
+
+**Access** Requires access to the relevant workspace and product area. Results are limited to records visible to the connected user.
+
+  </Accordion>
+  <Accordion title="`lynka_get_product`">
+
+Get one product/service by id.
+
+**Parameters**
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `product_id` | `string` | Yes | Product id. |
+
+**Example arguments**
+
+```json
+{"product_id":"<product-id>"}
+```
+
+**Access** Requires access to the relevant workspace and product area. Results are limited to records visible to the connected user.
+
+  </Accordion>
+  <Accordion title="`lynka_upsert_product`">
+
+Create or update a product or service.
+
+**Parameters**
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `active` | `boolean` | No | Active state. |
+| `barcode` | `string` | No | Barcode. |
+| `brand` | `string` | No | Brand. |
+| `category` | `string` | No | Category. |
+| `cost` | `number` | No | Cost. |
+| `description` | `string` | No | Description. |
+| `id` | `string` | No | Existing product id to update; omit to create. |
+| `item_type` | `string` | No | service, stocked or non_stocked. |
+| `min_stock_level` | `number` | No | Minimum stock level. |
+| `name` | `string` | Yes | Product name. |
+| `sku` | `string` | No | SKU. |
+| `stock_level` | `number` | No | Current stock level. |
+| `tags` | `Array<string>` | No | Tags. |
+| `unit_price` | `number` | No | Unit price. |
+| `uom` | `string` | No | Unit of measure. |
+
+**Example arguments**
+
+```json
+{"name":"<product-name>","item_type":"service","unit_price":100,"active":true}
+```
+
+**Access** Requires permission to create or edit products and services.
+
+  </Accordion>
+</AccordionGroup>
+
+### Reports
+
+<AccordionGroup>
+  <Accordion title="`lynka_list_reports`">
+
+List the Lynka reports available to the connected user.
+
+**Parameters**
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `limit` | `number` | No | Maximum reports. |
+| `query` | `string` | No | Optional report name/key search. |
+
+**Example arguments**
+
+```json
+{"query":"<report name>","limit":20}
+```
+
+**Access** Requires access to the relevant workspace and product area. Results are limited to records visible to the connected user.
+
+  </Accordion>
+  <Accordion title="`lynka_describe_report`">
+
+Return the filters, groupings, date mode, and output description for a report.
+
+**Parameters**
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `report_key` | `string` | Yes | Report key returned by `lynka_list_reports`. |
+| `scope` | `string` | No | mine, team or workspace. |
+
+**Example arguments**
+
+```json
+{"report_key":"<key-from-lynka_list_reports>","scope":"mine"}
+```
+
+**Access** Requires access to the relevant workspace and product area. Results are limited to records visible to the connected user.
+
+  </Accordion>
+  <Accordion title="`lynka_run_report`">
+
+Run a report using the connected user's Lynka reporting access.
+
+**Parameters**
+
+| Parameter | Type | Required | Description |
+| --- | --- | --- | --- |
+| `end_date` | `string` | No | Optional end date YYYY-MM-DD. |
+| `filters` | `object` | No | Report-specific filters. Use lynka_describe_report first when uncertain. |
+| `group_by` | `string` | No | Optional supported grouping. |
+| `range_days` | `number` | No | Date range in days where supported. |
+| `report_key` | `string` | Yes | Report key returned by `lynka_list_reports`. |
+| `scope` | `string` | No | mine, team or workspace. |
+| `start_date` | `string` | No | Optional start date YYYY-MM-DD. |
+
+**Example arguments**
+
+```json
+{"report_key":"<key-from-lynka_list_reports>","scope":"mine","range_days":30}
+```
+
+**Access** Requires access to the relevant workspace and product area. Results are limited to records visible to the connected user.
+
+  </Accordion>
+</AccordionGroup>
+
+## Tools from the separate ChatGPT integration
+
+The ChatGPT integration includes additional names whose external MCP exposure or input schemas are not confirmed here. Call a tool only when it appears in your connection's authenticated `tools/list` response.
+
+## Related references
+
+- [Connect an MCP client](/mcp/connect)
+- [MCP permissions and confirmations](/mcp/permissions-and-confirmations)
+- [Troubleshoot an MCP connection](/mcp/troubleshooting)
+- [Lynka developer setup](https://lynkacrm.com/developers)
+- [OpenAPI transport description](https://lynkacrm.com/openapi.json)

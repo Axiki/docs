@@ -1,6 +1,6 @@
 ---
 title: "Permission reference: what people can do in Lynka"
-description: "Understand Lynka permission families for LeadGen, Sales, Agreements, Inventory, Accounting, Support, Reports, and Teams, and how action permissions differ from product access and record visibility."
+description: "Understand how Lynka separates workspace access, product areas, record visibility, and permission to take specific actions."
 keywords: ["Lynka permissions", "CRM permissions", "LeadGen permission", "invoice posting permission", "accounting permissions", "team permissions", "record visibility"]
 ---
 
@@ -18,7 +18,7 @@ When a user asks "Why can't I do this?", check the layers in this order:
 4. Is the user allowed to open that product area?
 5. Is the record inside the user's allowed scope?
 6. Does the user have the action permission?
-7. Does the backend lifecycle rule allow the action on this particular record?
+7. Does the record's current status allow that action?
 
 A failure at any one layer can correctly block the action.
 
@@ -30,82 +30,37 @@ This means a user can potentially have broad Marketing visibility without being 
 
 ## Sales
 
-Important Sales permission examples include:
-
-- `lead.create`
-- `lead.edit`
-- `lead.delete`
-- `lead.assign`
-- `lead.view_all`
-- `deal.create`
-- `deal.edit`
-- `deal.assign`
-- `deal.reopen_closed`
-- `deal.view_all`
-
-Visibility permissions such as `view_all` expand which records a user can see. They do not automatically grant create, edit, assignment, or close actions.
+Sales access can be limited by action. A person may be allowed to view Leads but not create, edit, assign, or delete them. Deal access can separately control editing, assignment, visibility across the workspace, and reopening a closed Deal. Wider visibility does not automatically grant permission to change a record.
 
 ## Agreements
 
-Examples include:
-
-- `quote.create`
-- `quote.edit`
-- `quote.void`
-- `quote.view_all`
-- `invoice.create`
-- `invoice.manage`
-- `invoice.view_all`
-
-`invoice.manage` covers invoice editing, posting, and status updates. Posting can have Accounting consequences, so it also depends on workspace capability and record state. `invoice.view_all` broadens invoice visibility; it is not the general permission to open the Agreements area.
-
-Payment capture, posting, voiding, and refund behavior can also depend on plan entitlements and record state, not only one permission key.
+Agreements access can separately control creating and editing Quotes, voiding a Quote, creating and managing Invoices, and viewing records beyond a person's ordinary scope. Invoice posting also depends on plan access and the invoice's current status. Permission to view a document does not necessarily include permission to post it, record a payment, void it, or issue a refund.
 
 ## Inventory
 
-Inventory uses permissions around Products, Suppliers, Purchase Orders, and Goods Receipts. `product.manage` is one verified product example, while procurement actions use their own permission families.
+Inventory access can distinguish viewing Products and Suppliers from changing stock, preparing Purchase Orders, or posting Goods Receipts.
 
 A finance user can have read-oriented Inventory access without receiving the same write access as an operations user.
 
 ## Accounting
 
-Examples include:
-
-- `accounting.view`
-- `journal.entry.create`
-- `journal.entry.edit`
-- `journal.entry.post`
-- `journal.entry.unpost`
-- `journal.entry.delete`
-- `bill.create`
-- `bill.post`
-- `bill.void`
-- `period.close`
-- `period.reopen`
-
-These permissions are separated because the risk is different. Opening Accounting is not equivalent to creating or posting an entry. `journal.entry.unpost` controls unposting; creating and posting a separate correction uses the corresponding journal-entry permissions. Closing a period is a higher-control action than entering a draft transaction.
+Accounting access can separately control opening financial records, creating or editing journal entries, posting or reversing them, managing supplier Bills, and closing or reopening an accounting period. These actions have different consequences. A person who can view Accounting does not automatically have authority to post a transaction or close a period.
 
 ## Support
 
-Examples include:
-
-- `ticket.create`
-- `ticket.edit`
-- `ticket.assign`
-
-Ticket visibility, assignment, SLA controls, and automation can still depend on the user's Support access and data scope.
+Support access can distinguish creating and editing Tickets from assigning them. Ticket visibility and any available service controls also depend on the user's Support access and record scope.
 
 ## Reports
 
-`report.view` controls report access and `report.export` controls export actions where exposed. Financial reports can have additional finance-specific permission checks.
+Report access and export access can be granted separately. Financial reports may also require access to Accounting.
 
 A dashboard chart does not imply full Reports permission.
 
 ## Teams
 
-`team.manage` protects team-management actions. Access control, approvals, membership, product-area overrides, and permission administration can have additional controls in the relevant settings surfaces.
+Team settings can separately limit who manages membership, roles, product-area access, and approvals.
 
-Do not give `team.manage` to a person simply because they need to see their teammates.
+Do not give team-administration access to a person simply because they need to see their teammates.
 
 ## Role defaults
 
@@ -125,7 +80,7 @@ Those are defaults, not a promise that every user with that label will always se
 
 ## User-level overrides
 
-A user can be an exception to the role default. Where the resolver defines it, a user-level deny can override a broader role grant.
+A user's access can be narrower than the role default. Use that exception when the person has a different responsibility from others in the same role.
 
 Use overrides for genuine exceptions. If every person in a role needs the same exception, change the role or access design instead of creating a pile of one-off rules.
 

@@ -31,19 +31,15 @@ The owner may have wider workspace visibility without becoming the owner of all 
 
 This is why ownership and scope are separate concepts.
 
-## `view_all` expands visibility, not authority
+## Wider visibility does not grant editing rights
 
-Permissions such as `lead.view_all` and `deal.view_all` can widen which records a user can see.
-
-They do not automatically grant permission to create, edit, delete, assign, close, or reopen those records.
+A role may allow a user to see records outside their own ownership or team. That wider visibility does not automatically grant permission to create, edit, delete, assign, close, or reopen those records.
 
 A manager may legitimately see a Deal they are not allowed to perform a sensitive lifecycle action on.
 
 ## A requested scope can be reduced
 
-A filter or report can request a broad scope, but the access layer must still enforce what the user is allowed to see.
-
-A restricted user should not become a workspace-wide viewer just because the front end sent `workspace` in a query.
+A user cannot widen their access simply by selecting a broader filter or report scope. Lynka only shows records that the user's workspace access allows.
 
 ## Scope affects dashboards and Reports
 
@@ -55,7 +51,7 @@ Before calling the calculation wrong, compare:
 2. selected scope
 3. team or user filter
 4. product-area access
-5. `view_all` or team visibility permissions
+5. the user's workspace and team visibility
 6. reporting exclusions
 7. currency and timezone when the metric depends on them
 
@@ -75,7 +71,7 @@ Do not assume multi-team membership means the person should see every record in 
 
 ## When a record is missing
 
-If the user can open the area but one record is missing, investigate ownership, team membership, scope, and `view_all` or team permissions.
+If the user can open the area but one record is missing, investigate ownership, team membership, scope, and any workspace-wide visibility granted to the role.
 
 If the entire area is missing, investigate plan, installed areas, and user product access instead.
 

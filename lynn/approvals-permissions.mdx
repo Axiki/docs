@@ -1,0 +1,58 @@
+---
+title: "Review Lynn actions and understand access"
+description: "Learn when Lynn asks for confirmation, how existing Lynka permissions affect its actions, and how Lynn confirmations differ from team approvals."
+keywords: ["Lynn approvals", "Lynka assistant permissions", "Lynn confirmation card", "AI actions access control"]
+---
+
+Lynn can prepare an action, but sensitive changes require you to confirm the proposal before Lynka applies it. The confirmation card lets you check what will change and where. Your Lynka role, product access, and record scope still apply.
+
+## What a confirmation card means
+
+When Lynn proposes a change, pause before approving it. Read the target record and the proposed values. For example, a quote proposal should identify the customer, products, quantities, prices, currency, tax, and total. A reminder should identify the linked record, time, and timezone. A purchase action should show the supplier, items, quantities, and receiving location where applicable.
+
+Use **Confirm** only when the proposal matches your request. Choose cancel or ask Lynn to revise the proposal when a value is wrong or missing. Lynka does not apply the proposed change before the required confirmation.
+
+## What happens after you confirm
+
+Lynka checks whether the signed-in user can perform the action on the selected record. The action also follows the usual product workflow. For example, confirming a proposal does not bypass a closed-period restriction, grant invoice-posting access, or reveal a record outside that user's scope.
+
+If Lynka reports that you do not have access, ask the workspace owner or administrator to review your role and product permissions. Do not repeatedly confirm the same proposal in the hope that a permission error will change.
+
+## Lynn confirmation and Teams approval are different
+
+A Lynn confirmation is the user's explicit approval of the specific action Lynn prepared. It confirms that the person wants the displayed change applied.
+
+Teams approval workflows provide a separate review process for work configured to require another user's or manager's approval. The workspace's Teams plan and approval settings determine where those workflows are available. A Lynn confirmation card does not replace a Teams approval, and approving a Teams item does not automatically confirm a Lynn proposal.
+
+See [using Teams approvals](/teams/approvals/using-approvals) for the team's review workflow.
+
+## Access Lynn uses
+
+Lynn can work only with information and actions available to the signed-in user. Access depends on several user-visible settings:
+
+- whether the workspace includes and enables the product area
+- the user's role and permission for the requested action
+- record ownership, team assignment, and record visibility
+- any status or accounting rule that applies to the record
+
+For example, a user may be able to find a Lead but not assign it. A finance user may see an invoice but lack permission to post it. A user may see an inventory overview without having access to receive stock.
+
+If a record is missing, first check which workspace is active and whether the record appears in the relevant Lynka area. Then ask an owner or administrator to review your access. See [roles and permissions](/teams/roles-permissions), [record scopes](/teams/access-scopes), and [why a feature is missing](/troubleshooting/cannot-see-feature).
+
+## How to check a proposal
+
+Use the source screen that owns the record. For a new quote, review the Agreements preview. For an invoice, check its status, due date, and balance. For a purchase order or goods receipt, check the supplier, warehouse, and actual quantities. For a ticket, confirm the customer and latest message.
+
+Do not approve an action if you cannot identify the target record, if an amount or date is missing, or if the proposal would contradict a customer conversation. Ask Lynn to explain or revise the proposal, or complete the task in the product area yourself.
+
+## Rejected or incomplete actions
+
+If an action does not complete:
+
+1. Read the message shown by Lynka.
+2. Check whether it names a missing field, permission, or workflow condition.
+3. Open the record and confirm that it has not already changed.
+4. Correct the source information or ask an administrator for the required access.
+5. Retry only after you know what prevented the action.
+
+See [Lynn troubleshooting](/lynn/usage-and-troubleshooting) for common access and confirmation problems.

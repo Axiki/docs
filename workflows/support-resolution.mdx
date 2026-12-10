@@ -4,7 +4,7 @@ description: "Learn how to create, assign, respond to, track, and resolve custom
 keywords: ["support ticket workflow", "create support ticket", "assign ticket", "ticket SLA", "resolve ticket", "reopen ticket", "customer support", "ticket automation", "Lynka support"]
 ---
 
-A support ticket should make three things clear: what the customer needs, who owns the response, and whether the work is still inside the expected service window.
+A support ticket records the customer's issue, the person responsible for the response, and any applicable service deadlines.
 
 Lynka keeps the customer relationship, ticket history, assignment, status and SLA context together so support work does not disappear into private messages or disconnected notes.
 
@@ -33,7 +33,7 @@ Use a specific title and enough description that another team member can underst
 
 Priority should reflect the business impact and urgency of the issue, not simply how loudly it was reported.
 
-Assign the ticket to the person or team responsible for the next action. Users need `ticket.assign` permission to perform assignment where the UI exposes that control.
+Assign the ticket to the person or team responsible for the next action. Only users with permission to assign Tickets can change the owner.
 
 Unassigned tickets are risky because everyone can see them while nobody is clearly responsible. Lynka includes a built in **Ticket has no assignee** automation that can surface this condition when automation is enabled.
 
@@ -81,7 +81,7 @@ When teams and access controls are enabled, visibility can also depend on worksp
 
 Use the appropriate resolved or closed status when the customer issue is finished according to your workflow.
 
-Closing a ticket should represent a real support outcome, not merely an attempt to clear the queue.
+Close a ticket after the issue has reached a recorded outcome. Keep it open while the team is still waiting on a response or resolution.
 
 Resolution time reporting can use the resolution or close timestamp to understand how long completed work took.
 
@@ -109,13 +109,7 @@ On mobile, tickets use compact cards and mobile filters. Create and detail actio
 
 ## Permissions and feature gates
 
-Common Support permissions include:
-
-- `ticket.create`
-- `ticket.edit`
-- `ticket.assign`
-
-Ticket status configuration, SLA behavior, assignment, escalation and automation can also be controlled by feature settings and workspace access.
+Support access can separately control creating and editing Tickets, assigning them, and managing SLA or automation settings. The available actions depend on workspace access and the user's role.
 
 ## Common problems
 

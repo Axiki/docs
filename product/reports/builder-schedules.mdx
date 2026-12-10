@@ -4,7 +4,7 @@ description: "Learn how the Lynka Report Builder, report runs, schedules, preset
 keywords: ["report builder", "scheduled reports", "report runs", "report presets", "report scope", "Lynka reports"]
 ---
 
-The Reports area is not limited to opening a fixed catalog. The current frontend also exposes a **Builder** and, when enabled, scheduled or run history surfaces.
+Alongside the standard report catalog, Lynka provides a **Builder** and, when enabled for the workspace, scheduled reports and run history.
 
 ## Report Builder
 
@@ -14,13 +14,13 @@ Saved layouts and presets can help users return to a useful reporting view witho
 
 ## Scheduled runs
 
-Scheduled report features can create runs that are reviewed later in the Reports area. Availability depends on the reporting feature flags, current plan and permissions.
+Scheduled reports create runs that you can review later in Reports. Availability depends on the plan and user permissions.
 
 Do not assume a schedule bypasses record visibility. Report scope and access rules still matter when the report executes.
 
 ## Permissions
 
-Users generally need `report.view` to use reports and `report.export` for export actions. Financial reports can also require finance specific access.
+Report viewing and exporting can be granted separately. Financial reports may also require Accounting access.
 
 <CardGroup cols={2}>
   <Card title="Build a report" href="/product/reports/build-report">Use the current report composer workflow.</Card>

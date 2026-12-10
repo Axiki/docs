@@ -18,13 +18,13 @@ Do not duplicate outdated tax rules in documentation or manually force old trans
 
 Open **Accounting > Close Center** to work with accounting period controls.
 
-Closing a period is a financial control. It signals that the period has been reviewed and should no longer accept ordinary changes. Users need the relevant close permission, such as `period.close`.
+Closing a period is a financial control. It signals that the period has been reviewed and should no longer accept ordinary changes. Only users with period-close access can complete this step.
 
 Before closing, review the ledger and financial statements for incomplete or inconsistent accounting. The exact checklist depends on the data in the workspace.
 
 ## Reopening a period
 
-Reopening should be exceptional and permission controlled. Users need `period.reopen` where the action is available.
+Reopening should be exceptional and limited to users authorized to correct a closed period.
 
 If a closed period must be changed, reopen it through the controlled action, make the required correction and close it again after review. That keeps the period history auditable.
 

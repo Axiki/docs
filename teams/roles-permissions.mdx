@@ -57,7 +57,7 @@ Use Mine for individual ownership, team scope for manager or shared-team review 
 
 ## User-level exceptions
 
-A specific user can receive an override relative to role defaults. A user-level deny can override a broader role grant where the resolver defines that behavior.
+A specific user's access can be narrower than the role default. Use that exception when the person has a different responsibility from the rest of the role.
 
 Use exceptions sparingly. If every finance user needs the same extra capability, change the role design instead of adding the same manual override to every person.
 
@@ -69,7 +69,7 @@ If a user cannot complete a task, identify the missing layer. Add the required p
 
 <CardGroup cols={2}>
   <Card title="Small team example" href="/teams/run-small-team">See a practical owner, Sales, operations, and finance setup.</Card>
-  <Card title="Permission reference" href="/reference/permissions">See important action-permission families.</Card>
+  <Card title="Permission reference" href="/reference/permissions">See how workspace access and record actions are separated.</Card>
   <Card title="Record scope" href="/reference/data-scopes">Understand Mine, team, and workspace visibility.</Card>
   <Card title="Product areas" href="/teams/access/product-areas">Control which parts of Lynka a person can enter.</Card>
 </CardGroup>

@@ -19,7 +19,7 @@ Use **table view** when you need dense comparison, sorting, filtering, paginatio
 
 Use **Kanban** when stage distribution matters. Each column represents a stage and can use independent loading or pagination. Moving a card changes the opportunity stage only when the transition is allowed.
 
-Closed deals can be movement locked. A user with `deal.reopen_closed` can have additional actions that ordinary editors do not.
+Closed Deals may be locked against ordinary stage changes. Reopening them is a separate permission from editing open Deals.
 
 ## Keep the next action current
 
@@ -51,7 +51,7 @@ Desktop supports dense table and Kanban workflows inside the Sales shell, with d
 
 ## When a stage change is blocked
 
-Common causes include a final closed outcome, missing permission to edit or reopen, a required closing flow, or a backend lifecycle rule. If the new stage is won, lost, or disqualified, use the closing workflow rather than trying to treat it like a normal open-stage move.
+Common causes include a final closed outcome, missing permission to edit or reopen, or a required closing flow. If the new outcome is won, lost, or disqualified, use the closing workflow rather than treating it as a normal open-stage move.
 
 ## Related articles
 

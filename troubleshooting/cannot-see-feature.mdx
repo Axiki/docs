@@ -19,7 +19,7 @@ When a feature is missing, do not start by reinstalling the app or clearing the 
 
 ## Common examples
 
-**Accounting is missing on Free.** Free Forever includes invoice posting and its related internal financial journal processing, but not the full Accounting module or its reports. The Accounting module is a paid capability.
+**Accounting is missing on Free.** Free Forever includes invoice posting, but not the full Accounting workspace or its reports. Accounting is a paid capability.
 
 **Teams settings are missing on Pro.** Team collaboration is a Teams capability in the current model.
 
@@ -27,15 +27,15 @@ When a feature is missing, do not start by reinstalling the app or clearing the 
 
 **A user can see Invoices but cannot post one.** Free Forever includes invoice posting, but the user still needs the required invoice permission and the workspace must be active.
 
-**A salesperson cannot see another rep's lead.** The problem can be record scope or missing `lead.view_all`, not the Leads feature itself.
+**A salesperson cannot see another rep's Lead.** Ask the owner to check team membership and whether the role grants visibility beyond the person's own records.
 
 ## Refresh after access changes
 
-Permission snapshots are cached briefly and have realtime invalidation paths. After an admin changes access, refresh the affected session if the old navigation remains visible for a short time.
+After an owner changes access, sign out and back in or refresh the affected page so Lynka can show the current access.
 
-## If the frontend and backend disagree
+## The action is still blocked
 
-The backend must win. A button that appears because of stale frontend state does not grant security permission. Likewise, a backend permission error should not be dismissed only because the control was visible.
+If a visible action is refused, check the current record status and ask the owner to review your role and record access. A visible control does not grant access to a record or override a status restriction.
 
 ## Related articles
 

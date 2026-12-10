@@ -26,7 +26,7 @@ For stocked products, accurate opening quantity, cost, reorder settings, and sup
 
 ## Opening stock
 
-Opening stock should be represented in the quantity ledger, not only in Accounting. Lynka's current backend posts a controlled opening movement for new opening inventory so the product's quantity can reconcile with stock movements.
+When creating a product with opening stock, record the opening quantity in Inventory. Lynka adds an opening movement to the product's stock history so the current quantity has a clear starting point.
 
 That matters because a product can otherwise show a current stock number that has no movement history explaining how it got there.
 
@@ -44,7 +44,7 @@ Lynka includes a **Stock item missing supplier** automation for active stocked i
 
 ## Permissions and access
 
-Product management uses the `product.manage` permission. Inventory also has to be available to the workspace and user.
+Creating or editing products requires Inventory access and the corresponding permission for the user's role.
 
 ## Related articles
 

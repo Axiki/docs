@@ -27,11 +27,11 @@ A quote can be linked to customer, company, lead, or deal context supported by t
 
 The server calculation follows the commercial structure of the document: line amounts, discounts, inclusive-tax handling, tax lines, fees or surcharges, then final total.
 
-For taxable quotes, the backend expects the tax snapshot data needed to calculate the total. It should reject an ambiguous taxable payload rather than guess a tax amount.
+For a taxable quote, choose the tax treatment configured for your workspace and check the displayed tax and total before saving. Lynka will not guess a tax amount when the required tax details are missing.
 
 ## Permissions
 
-Quote creation requires `quote.create`. Editing, voiding, viewing all records, and overriding locks are separate controls.
+Creating a Quote requires the corresponding Agreements permission. Editing, voiding, viewing records beyond your normal scope, and changing a locked document can be controlled separately.
 
 ## What happens next
 

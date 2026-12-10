@@ -5,7 +5,7 @@ description: "Use lead search, status, owner, priority, language, scope, table, 
 keywords: ["filter leads", "search leads", "lead list", "lead kanban", "lead owner filter", "sales filters", "CRM search"]
 ---
 
-The Leads view is designed for working a queue, not just storing contacts. Use search, filters, sort, scope, and table or Kanban presentation to reduce the list to the records you can act on now.
+Use the Leads view to identify the records that need action. Search, filters, sorting, scope, and table or Kanban views help narrow the list.
 
 ## Search and filters
 
@@ -19,7 +19,7 @@ A text search is useful when you know part of a lead, company, email, or other i
 
 **Kanban view** groups leads by lifecycle status. It is useful for seeing the balance between new, contacted, qualified, lost, and disqualified work, or the configured equivalents in your workspace.
 
-Lynka uses server-side search, filters, sorting, and pagination for entity lists. Kanban columns can load their own pages where supported, so a column is not necessarily the entire data set at once.
+Search, filters, sorting, and pagination help you work through large Lead lists. A Kanban column may show only part of the matching records; use search or a list view when you need to locate a specific Lead.
 
 ## Scope before filters
 
@@ -29,19 +29,17 @@ Typical causes of a smaller list include:
 
 - **Mine** scope showing only records owned by you
 - a team scope limiting the list to records available through that team
-- missing `lead.view_all`
-- a user-level area or permission deny
+- a role that limits visibility to owned or shared records
+- an owner restriction on Sales access
 - Sales not being enabled for the user
 
-## Background loading behavior
+## If the list is empty
 
-When Lynka already has usable rows, a background refresh should preserve them while the new request runs. Initial skeletons are intended for the first load before usable data exists. Fetch-more loading belongs at the end of the table or Kanban column rather than replacing the whole page.
-
-That distinction matters when you are troubleshooting a list that "flashes empty" versus a list that is legitimately returning no records.
+Clear the filters and widen the date range before assuming a Lead is missing. Search for a specific name to check whether it exists outside the current view.
 
 ## Mobile
 
-On mobile, lead table rows become cards and desktop column controls are replaced by mobile filter and sort controls. The same server-side query rules apply, so switching devices does not change which records you are allowed to see.
+On mobile, Lead rows become cards and desktop column controls are replaced by mobile filter and sort controls. Changing devices does not change which records your account can see.
 
 ## Useful queue ideas
 

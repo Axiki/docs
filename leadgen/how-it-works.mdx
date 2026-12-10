@@ -5,33 +5,31 @@ description: "Understand the lifecycle of a Lynka LeadGen run, including targeti
 keywords: ["how LeadGen works", "lead generation run", "LeadGen credits refund", "LeadGen no results", "LeadGen run failed", "Lynka prospecting"]
 ---
 
-A LeadGen run is a tracked piece of work. Lynka records when it starts, which workspace owns it, the run payload, its status, the cost charged to LeadGen capacity, and how it finished.
+A LeadGen run is a search with a status, a credit cost, and a result set. Check its status in Lynka before starting a duplicate search.
 
 That matters because prospecting can fail for reasons that are different from ordinary CRM record creation. Lynka needs to know whether a run actually completed before treating its consumed capacity as final.
 
 ## Before a run starts
 
-Lynka checks workspace access and the ability to run LeadGen. The backend permission contract uses `lead_gen.run`, so simply reaching the LeadGen page is not enough to bypass run restrictions.
+Lynka checks that the workspace and your account can run LeadGen. Seeing the LeadGen page does not always mean your role can start a search.
 
 The workspace also needs available credits. Free includes 3 credits once and can buy additional top-ups. Pro includes 15 credits each month, and Teams includes 50 credits each month. Pro and Teams allowances renew monthly whether billing is monthly or annual. Purchased top-ups remain separate from included plan credits. See [LeadGen credits and top-ups](/leadgen/credits).
 
 ## Configure the target
 
-The backend run contract currently supports inputs for:
+Use the targeting options currently shown in the LeadGen form. These include:
 
 - search terms or queries
 - geography and geographic targets
 - industry or industries
 - optional enrichment
-- result size and run controls used by the service
+- the result limit and search mode available in your workspace
 
-The UI should be treated as the source for which of those controls a customer can actively change at a given time. The documentation does not invent a filter just because the backend can store it.
+Available controls can differ by search mode and workspace access. Use the options displayed in the form.
 
 ## When you submit
 
-Lynka creates a run record and tracks its status from start to finish. The run stores the charge source and LeadGen credit cost so the platform can reconcile the outcome later.
-
-Do not refresh repeatedly or create duplicate runs because a search takes time. Use the run status shown in the product.
+Lynka shows the run's progress and final status. If a search is still running, wait for that status to change before submitting the same search again.
 
 ## Completed run
 
@@ -41,17 +39,13 @@ A returned result is discovery, not qualification.
 
 ## No results
 
-No results can mean the targeting was too narrow, the search terms did not describe the market well, the selected geography had little matching data, or the underlying provider returned nothing useful for that run.
-
-The current backend finalization logic treats `no_results` as refundable when the run had been charged and had not already been refunded.
+No results can mean the targeting was too narrow, the search terms were unclear, or the selected area had few matching businesses. If Lynka marks the run complete with no results, eligible charged credits are restored.
 
 That is an important difference from "the search returned ten prospects but I personally did not like them." A completed run with results is not the same outcome as a run finalized with no results.
 
 ## Failed or canceled runs
 
-The backend also supports refunding a charged run finalized as `failed` or `canceled`. Lynka records when the refund happened so the same run is not refunded repeatedly.
-
-If credits were charged for a run that qualifies for a refund, Lynka restores them to the same included-credit or purchased top-up balance they came from.
+If a charged run fails or is canceled, eligible credits are restored. Restored credits return to the included or purchased balance used for that run.
 
 ## If the Run button is disabled
 

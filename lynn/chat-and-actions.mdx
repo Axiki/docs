@@ -1,46 +1,76 @@
 ---
-title: "Ask Lynn questions and prepare business actions"
-description: "Write useful prompts for Lynn, review workspace information, and approve supported changes to Lynka records."
-keywords: ["ask Lynn", "Lynn prompts", "Lynka assistant actions", "approve Lynn action"]
+title: "Ask Lynn, Lynka's AI business assistant"
+description: "Ask Lynn about Lynka CRM records, prepare supported business actions, and review each proposed change before confirming it."
+keywords: ["AI business assistant", "Lynka CRM assistant", "ask Lynn", "Lynn prompts", "review AI actions"]
 ---
 
-## Write a useful request
+Use Lynn Chat when you need an answer about your Lynka records or want help preparing a supported action. Lynn works with the information your account can access. It may ask you to clarify the request when it cannot identify the right person, record, or date.
 
-Name the outcome you want, the record or customer involved, and any important date or constraint. If a value matters, provide it or ask Lynn to use a value already on the record. Lynn may ask a follow-up question when the request is ambiguous.
+## Write a request Lynn can act on
 
-Examples you can adapt:
+State the outcome and identify the customer or record. Add a date, owner, amount, status, or location when it affects the answer. If several records match, ask Lynn to show them before choosing.
 
-- “Show my open deals expected to close this month and flag ones without a next step.”
-- “Find the latest activity for Acme and summarize what we agreed to do next.”
-- “Create a reminder for me to call Jordan at Acme on Friday at 10 a.m.”
-- “Draft a follow-up email for the quote sent to Acme last week. Keep the tone brief and ask if they have questions.”
-- “Prepare a quote from the Acme deal using the products and prices already on the record. Show me the line items before saving.”
-- “List products below their reorder level and show the preferred supplier, if one is set.”
-- “Summarize overdue customer invoices and link each one to its account.”
-- “Find new leads in [industry] in [location] using my LeadGen credits.”
+You do not need a command syntax. Write the request as you would explain it to a colleague who can see the records you can access.
 
-Replace bracketed details with your actual criteria. For financial or stock changes, explicitly name the source record and review the proposed values.
+<Tabs>
+  <Tab title="Ask a question">
+    “Which of my open deals have a close date this month and no activity recorded in the last seven days?”
 
-## Find and summarize information
+    “Summarize the last three interactions on [company]'s account and list any follow-up that is still open.”
 
-Ask Lynn to filter or summarize records you already have access to. For example, narrow a pipeline review by owner, stage, or date range, or ask which tickets are waiting for a response. Lynn's answer reflects the records and permissions available to your account; open the linked record when you need to verify a detail.
+    “Show overdue customer invoices I can access, grouped by customer.”
+  </Tab>
+  <Tab title="Prepare a change">
+    “Draft a follow-up task for [contact] at [company] for [date]. Show the record and due time before saving.”
+
+    “Prepare a quote from the open deal with [company] using its existing products and prices. Show the customer, currency, line items, tax, and total before saving.”
+
+    “Create a purchase order for the selected supplier using the quantities and products I specify. Show the order details for review.”
+  </Tab>
+  <Tab title="Find a prospect">
+    “Use LeadGen to find [type of business] in [location]. Start with standard search and show me the credit cost before you run it.”
+
+    “Search for [industry] companies in [region] that match [search terms]. Do not move the results into Sales until I review them.”
+  </Tab>
+</Tabs>
+
+The bracketed text is a placeholder. Replace it with a real value from your workspace or a clear search criterion.
+
+## Ask about records
+
+Lynn can help find and summarize Leads, Deals, Companies, Contacts, Quotes, Invoices, Products, Purchase Orders, Goods Receipts, Bills, Journals, Support Tickets, and Campaigns when those records are available to your account.
+
+Use a narrow question first. If you need a broad summary, specify its scope:
+
+- time period, such as “created this month” or “due before Friday”
+- owner or team, where your access allows those filters
+- status or stage shown in the product
+- company, customer, or related record
+
+For example, “Summarize open tickets for [company] and show the oldest waiting response” is easier to verify than “How is support doing?” If Lynn gives you a summary, open the source records before making a decision that depends on a specific amount, due date, or customer commitment.
 
 ## Prepare an action
 
-Lynn can prepare supported actions across sales, agreements, inventory and purchasing, accounting, support, marketing, reports, and LeadGen. The actual actions offered depend on the product areas enabled for the workspace and the permissions on your account.
+Lynn may prepare a new task or propose an edit to a business record. Before confirming, check the target record and the values Lynn plans to use. For a quote, inspect the customer, items, quantities, prices, tax, currency, and total. For a reminder, inspect the person, date, time, and timezone. For stock or purchasing, inspect the product, supplier, warehouse, and quantities shown in the proposal.
 
-For a record change, Lynn shows a confirmation card. Check the target record and every material field, then approve or cancel. If the details are wrong, ask Lynn to revise the proposal before approving. Approval does not bypass role permissions, product access, or Lynka's normal validation.
+If a proposal is wrong, ask Lynn to change the draft or cancel it. Do not approve an action just to see what it does. Lynka checks the user's permissions and normal business rules when the action is confirmed.
 
-Do not ask Lynn to mark an invoice paid unless the payment has actually been received and recorded. Lynn cannot verify a bank transfer or replace an authorized person's review of a financial transaction.
+## Keep discovery separate from qualification
 
-## Use LeadGen carefully
+LeadGen results are prospects to review. They do not become qualified Deals just because they match a search. Ask Lynn to search, inspect the results, and select which prospects to work. Then use the normal Lead workflow to record ownership, contact, activity, and qualification.
 
-LeadGen runs consume LeadGen credits, not Lynn usage units. A standard run costs one credit and returns up to 15 results; a deep run costs three credits and returns up to 40 results. Your available options and final cost are shown in the run flow. See [LeadGen credits and top-ups](/leadgen/credits).
+Standard search costs one LeadGen credit and can return up to 15 results. Deep search costs three credits and can return up to 40. The current run screen shows the selected mode and cost. See [LeadGen credits](/leadgen/credits) and [move results into Sales](/leadgen/results-to-crm).
 
-## Related guides
+## Information Lynn should not decide for you
 
-- [Review Lynn Priorities](/lynn/priorities)
-- [Create a Lynn assignment](/lynn/assignments)
-- [Lead generation workflow](/leadgen/overview)
-- [Create a quote](/product/agreements/quotes/create-quote)
-- [Post an invoice](/product/agreements/invoices/post-invoice)
+Lynn can summarize recorded payment status, but it cannot verify that a bank transfer or cash payment has actually cleared. Record payment only after you confirm receipt through your business process. Likewise, Lynn cannot choose your tax treatment, invent a price, or decide whether a prospect meets your qualification standard without the required information and your review.
+
+For sensitive or financial changes, check the underlying document and use the appropriate Lynka workflow. The assistant's response is not a replacement for reviewing the record.
+
+## Find the right workflow
+
+- [Work with leads and deals](/lynn/sales)
+- [Prepare quotes and invoices](/lynn/agreements-accounting)
+- [Review stock and purchasing](/lynn/inventory-and-purchasing)
+- [Use Priorities](/lynn/priorities)
+- [Create reminders and recurring checks](/lynn/assignments)

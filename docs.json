@@ -37,6 +37,33 @@
         ]
       },
       {
+        "group": "Lynn (in Lynka)",
+        "root": "lynn/overview",
+        "directory": "accordion",
+        "pages": [
+          {
+            "group": "Using Lynn",
+            "pages": [
+              "lynn/chat-and-actions",
+              "lynn/approvals-permissions",
+              "lynn/usage-and-troubleshooting",
+              "lynn/notifications"
+            ]
+          },
+          {
+            "group": "Business workflows",
+            "pages": [
+              "lynn/sales",
+              "lynn/agreements-accounting",
+              "lynn/inventory-and-purchasing",
+              "lynn/marketing-support-reports"
+            ]
+          },
+          "lynn/priorities",
+          "lynn/assignments"
+        ]
+      },
+      {
         "group": "Run your business",
         "directory": "card",
         "pages": [
@@ -360,22 +387,14 @@
         ]
       },
       {
-        "group": "Lynn assistant",
-        "root": "lynn/overview",
-        "directory": "card",
-        "pages": [
-          "lynn/chat-and-actions",
-          "lynn/priorities",
-          "lynn/assignments"
-        ]
-      },
-      {
-        "group": "Connect an AI assistant (MCP)",
+        "group": "External AI clients (MCP)",
         "root": "mcp/overview",
-        "directory": "card",
+        "directory": "accordion",
         "pages": [
           "mcp/connect",
-          "mcp/tool-reference"
+          "mcp/tool-reference",
+          "mcp/permissions-and-confirmations",
+          "mcp/troubleshooting"
         ]
       },
       {
@@ -621,7 +640,7 @@
   "interaction": {
     "drilldown": false
   },
-  "description": "Lynka documentation for entrepreneurs and small teams: built-in lead generation, CRM, sales, quotes, invoices, inventory, accounting, support, reports, automation, permissions, and end-to-end business workflows.",
+  "description": "Lynka CRM is an AI CRM for small businesses. Find prospects, manage sales and invoicing, control stock, review finances, and use Lynn or connect an AI client through the CRM MCP server.",
   "seo": {
     "metatags": {
       "canonical": "https://docs.lynkacrm.com"

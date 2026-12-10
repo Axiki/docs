@@ -18,7 +18,7 @@ The qualification wizard currently checks four confirmations:
 
 It also requires a nonempty **Next action** and a name for the deal that will be created.
 
-The checklist is confirmation based. It does not secretly edit owner, budget, contact, or timeline fields elsewhere on the lead. If you need those fields recorded separately, update the relevant lead or deal data directly.
+The checklist records qualification answers. It does not update the Lead's owner, budget, contact, or timeline fields. Edit those values on the Lead or Deal record when needed.
 
 ## Qualify the lead
 
@@ -51,9 +51,9 @@ The primary reasons are straightforward:
 
 **Deal name is empty.** Lynka needs a name for the deal record it will create.
 
-**The checklist could not be loaded or saved.** The wizard fails closed rather than pretending qualification succeeded.
+**The checklist could not be loaded or saved.** Refresh the page and confirm that the qualification details were saved before continuing.
 
-**The backend lifecycle check rejects the transition.** The database contract is authoritative. A frontend button alone cannot bypass the qualification rules.
+**Lynka says the Lead is not ready to qualify.** Review the required confirmations and next action, then try again. Do not create a separate Deal to bypass the qualification flow.
 
 ## Qualification review
 
@@ -67,7 +67,7 @@ This separation is important for reporting. Lead qualification metrics measure m
 
 ## Mobile behavior
 
-On mobile, the qualification action is still confirmation based and uses the same backend contract. The layout is adapted for the smaller screen, but the readiness checks and next action requirement do not change.
+On mobile, the qualification flow uses the same readiness checks and next action requirement as desktop. The layout changes to fit the smaller screen.
 
 ## Related articles
 

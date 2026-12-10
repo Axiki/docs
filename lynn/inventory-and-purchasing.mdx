@@ -1,0 +1,72 @@
+---
+title: "Lynn: AI assistant for inventory management"
+description: "Use Lynn to review stock, suppliers, purchase orders, warehouse context, and goods receiving in Lynka CRM. Confirm supported inventory actions in Lynka."
+keywords: ["AI inventory management", "AI inventory assistant", "Lynka stock assistant", "AI purchasing", "purchase order assistant"]
+---
+
+Lynn can help review product and purchasing records in Lynka. Use it to find low stock, check open orders, summarize receiving work, or prepare a supported purchase action. Confirm quantities and locations in Inventory before changing stock or placing an order.
+
+## Check product availability
+
+Ask about one product or a specific set of items. Include a warehouse or location if you need to know where stock is available.
+
+> Show products below their reorder level at [warehouse]. Include current available quantity, any open purchase orders, and the preferred supplier if one is recorded.
+
+Review the product, unit, location, recent receipts, and open orders. The alert is a prompt to investigate. It does not decide the quantity your business should order or guarantee that a supplier has stock.
+
+## Decide what needs replenishment
+
+Compare current stock with expected demand and supplier lead time. If an open Purchase Order already covers the shortage, review its delivery date before creating another one.
+
+> For [product], compare current stock at [warehouse] with open orders due this month. Draft a suggested reorder using the product's saved supplier and reorder quantity, then show the assumptions for review.
+
+If the saved reorder quantity or supplier is missing, ask Lynn to show the gap. Enter the correct value in the product or supplier record before using it in a new order.
+
+## Prepare a Purchase Order
+
+Purchase Orders record what you intend to buy. They are not the same as supplier Bills or Goods Receipts.
+
+<Steps>
+  <Step title="Select the supplier">Confirm the supplier account and the currency used for the order.</Step>
+  <Step title="Check products and quantities">Verify each product, unit, requested quantity, and agreed price.</Step>
+  <Step title="Choose the receiving location">Select the warehouse or location that should receive the goods when the order arrives.</Step>
+  <Step title="Review delivery details">Check requested dates, supplier references, and notes that the supplier needs.</Step>
+  <Step title="Inspect Lynn's proposal">Review the order lines and total in the Purchase Order form. Confirm only after the details are correct.</Step>
+</Steps>
+
+Lynn can prepare the information supported by the current order flow. Use Inventory to send or manage the Purchase Order. See [create a purchase order](/product/inventory/purchase-orders/create-purchase-order).
+
+## Receive a delivery
+
+When goods arrive, compare the delivery with the order and record what was actually received. Do not assume every ordered item arrived in full.
+
+> Compare the delivery for purchase order [number] with the ordered lines. Prepare a goods receipt for the quantities I confirm, and list items that are short or damaged before saving.
+
+Check the receiving warehouse, item, unit, and quantity. Record damaged or held quantities through the Goods Receipt workflow instead of including them as saleable stock. A receipt can be saved for review before it is posted. See [receive a purchase order](/product/inventory/purchase-orders/receive-purchase-order) and [post a goods receipt](/product/inventory/goods-receipts/post-goods-receipt).
+
+## Warehouses and barcode scanning
+
+Lynka supports warehouse-based stock context and barcode scanning in mobile workflows. Use the warehouse shown on the product or receipt to check where the quantity belongs. If scanning returns a product, verify the product identity and unit before recording a movement. A barcode identifies an item; it does not confirm that the item was received, counted, or in good condition.
+
+When a scan does not find the item, search by product name or SKU and check whether the barcode is recorded on the product. See [stock levels and movements](/product/inventory/products/stock-levels) for how to review quantity changes.
+
+## Compare purchasing records
+
+| Record | What it tells you |
+| --- | --- |
+| Product | What the business sells or stocks, including its configured unit and supplier information. |
+| Purchase Order | What the business asked a supplier to deliver. |
+| Goods Receipt | What arrived and where it was received. |
+| Supplier Bill | What the supplier says the business owes. |
+
+Ask Lynn to find differences across these records, then inspect the source before making an adjustment:
+
+- “Which lines on [purchase order] have not been received yet?”
+- “Find receipts for [supplier] this week with damaged or held quantities.”
+- “Show supplier Bills linked to this purchase order and flag any amount I should review.”
+
+## Actions Lynn will not decide
+
+Lynn does not set your stock policy, invent supplier prices, or confirm a physical count. The person receiving or counting goods must verify the actual quantities and condition. Use the supported Inventory workflow to make the stock change and preserve the receiving history.
+
+For a full operational path, see [Procure to stock](/workflows/procure-to-stock) and [Lynn for Inventory](https://lynkacrm.com/lynn/inventory).

@@ -1,29 +1,39 @@
 ---
-title: "Connect an MCP-compatible client to Lynka"
-description: "Add Lynka's remote MCP server to a compatible AI client, sign in with OAuth 2.1, and check that the connection can discover its tools."
-keywords: ["connect Lynka MCP", "MCP OAuth 2.1", "remote MCP setup", "Lynka AI integration"]
+title: "Connect an AI client to the Lynka CRM MCP server"
+description: "Connect Claude, ChatGPT, Cursor, or another compatible AI client to Lynka CRM over MCP and OAuth 2.1, then list the tools available to your account."
+keywords: ["connect to CRM MCP server", "Lynka CRM MCP setup", "AI agent CRM connection", "MCP OAuth 2.1", "Claude Lynka connector"]
 ---
 
-Before you start, use an AI client that supports remote MCP servers over Streamable HTTP and OAuth 2.1. Sign in to the Lynka account and workspace you want the client to use.
+Use a client that supports remote MCP over Streamable HTTP and OAuth 2.1. Sign in to the Lynka account and workspace you want to use. The endpoint is:
 
-## Add the server
+```text
+https://api.lynkacrm.com/mcp
+```
 
-1. In your AI client, open its MCP server or connector settings.
-2. Add a remote server with this URL: `https://api.lynkacrm.com/mcp`.
-3. Select OAuth sign-in when prompted. Lynka provides the authorization details through OAuth discovery.
-4. Sign in to Lynka and review the access request. Approve it only if you recognize the client and want it to connect.
-5. Return to the client and refresh or list the available tools.
+## Add Lynka to your client
 
-The exact labels vary by client. Do not paste a Lynka password or session token into a generic API key field. If the client asks for manual OAuth registration details, use the current instructions on [Lynka Developers](https://lynkacrm.com/developers).
+<Steps>
+  <Step title="Open MCP or connector settings">In the AI client, find the settings for remote MCP servers, connectors, or custom integrations. Menu names vary by client and release.</Step>
+  <Step title="Add the remote server">Enter the endpoint above. Choose remote Streamable HTTP when the client asks for a transport type.</Step>
+  <Step title="Start OAuth sign-in">Choose the OAuth sign-in option. The server provides authorization details through OAuth discovery. Do not paste your Lynka password or a session token into an API key field.</Step>
+  <Step title="Review the Lynka access request">Sign in and check which account and workspace the client will use. Approve the connection only when you recognize the client and want it to access Lynka through your account.</Step>
+  <Step title="Refresh the tool catalog">Return to the client and ask it to list or refresh the Lynka tools. The authenticated `tools/list` response is the catalog for this connection.</Step>
+</Steps>
 
-## Check the connection
+Client interfaces change over time. If a client asks for a manual client ID, client secret, scope list, or callback URL, follow the current instructions at [Lynka Developers](https://lynkacrm.com/developers). Do not invent a credential or reuse a secret from another integration.
 
-Ask the client to list the tools supplied by the server. The client should complete MCP initialization and then request `tools/list`. The returned names, descriptions, and input schemas are the current reference for that signed-in connection.
+## Claude, ChatGPT, and Cursor
 
-If no tools appear, confirm that the client completed OAuth, is connected to the endpoint above, and has refreshed its MCP catalog. A tool may also be unavailable because the workspace does not have the related area enabled or your user lacks access.
+These clients may present the setup differently. Use their current remote MCP or connector setup flow, enter the Lynka endpoint, and complete the Lynka-hosted OAuth screen. Follow Lynka's [developer setup guide](https://lynkacrm.com/ai) for client-specific notes. Once connected, ask the client to refresh the tools before using them.
 
-## Disconnect
+## Check that the connection works
 
-Remove or disable the Lynka server in the AI client's MCP settings. If Lynka presents a connected-apps or authorization screen, revoke the client there as well. Removing a server from a client prevents that client from using the saved connection; revoking authorization invalidates the Lynka grant.
+Ask the client to initialize the MCP session and list tools. You should see available tool names, descriptions, input schemas, and any read or write annotations. Try a read-only lookup first, such as asking the client to identify the connected Lynka user if the corresponding tool appears in its catalog.
 
-For the live tool discovery and confirmation behavior, see [MCP tool reference](/mcp/tool-reference). To use the built-in assistant instead, open [Lynn](/lynn/overview).
+If the client shows no tools, check that OAuth completed and that it is using the correct endpoint. Then refresh the catalog. A missing tool can also mean that the user's workspace does not have the related product area or access enabled.
+
+## Disconnect the client
+
+Remove or disable the Lynka server in the client's connector settings. If Lynka provides a connected-apps or authorization page, revoke the client there too. Removing the server from the client stops that client from using its saved connection; revoking authorization also invalidates the Lynka grant.
+
+See [MCP troubleshooting](/mcp/troubleshooting) for access, catalog, and confirmation problems. To use the built-in assistant, see [Lynn](/lynn/overview).

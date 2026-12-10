@@ -11,11 +11,11 @@ Journal status controls whether an accounting entry is still being prepared or h
 
 Posting makes the journal part of the ledger used by financial reports. A posted journal must balance and should have enough reference information to explain why it exists.
 
-Posting requires `journal.entry.post`. Opening Accounting or editing a draft does not automatically grant posting authority.
+Posting requires the appropriate permission. Opening Accounting or editing a draft does not automatically grant posting authority.
 
 ## Reversing a posted entry
 
-When a correction uses a separate offsetting journal, that entry is created and posted with `journal.entry.create` and `journal.entry.post`. Unposting is a separate action controlled by `journal.entry.unpost`.
+When a correction uses a separate offsetting journal, you need permission to create and post that entry. Unposting is a separate action and may be limited to a smaller group.
 
 Use reversal when the original posting was validly recorded but needs to be undone in the accounting history.
 
@@ -35,7 +35,7 @@ If the UI blocks editing a posted entry, that is a protection, not a broken form
 
 ## Period controls
 
-A posted date belongs to an accounting period. Closed periods can block new postings or corrections until an authorized user reopens the period. `period.reopen` is separate from ordinary journal permissions.
+A posted date belongs to an accounting period. Closed periods can block new postings or corrections until an authorized user reopens the period. Permission to reopen a period is separate from ordinary journal access.
 
 ## Check the effect
 

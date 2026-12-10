@@ -5,7 +5,7 @@ description: "Understand plan access, workspace-enabled areas, role defaults, an
 keywords: ["product area access", "hub access", "user access", "disable accounting user", "role area access", "workspace modules"]
 ---
 
-Lynka does not decide access from one role field. Product area visibility is resolved from the plan, workspace configuration, role defaults, and user-specific access decisions.
+Lynka does not decide access from one role field. Product area access depends on the plan, workspace settings, role defaults, and any access changes made for an individual user.
 
 This lets an owner build a workspace where one person uses only Sales and Agreements while another uses Accounting and Inventory.
 
@@ -13,7 +13,7 @@ This lets an owner build a workspace where one person uses only Sales and Agreem
 
 For an ordinary workspace user, Lynka checks that the workspace is active, the plan allows the area, the workspace has enabled the area, and the role or user access permits it.
 
-Role defaults then describe broad access patterns. A user-specific area row can narrow or override those defaults according to the resolver.
+Role defaults then describe broad access patterns. An owner can narrow or override the areas available to an individual user.
 
 ## Current role default patterns
 
@@ -32,7 +32,7 @@ These are defaults, not a promise that every user receives those areas. The plan
 
 ## User-level deny
 
-Where explicit allow and deny rows conflict, Lynka's frontend resolver uses deny-first behavior. That prevents a stale allow from reopening an area that an admin explicitly removed.
+An explicit restriction on a product area takes precedence over broader access from a role.
 
 Hiding an area from navigation is not the same as granting or removing permission to perform an action. Check the relevant action permissions separately.
 
@@ -54,7 +54,7 @@ Area access answers **Can this person enter this part of Lynka?**
 
 Action permission answers **What can they do once they are there?**
 
-A finance user can have read access to Inventory but not `product.manage`. A salesperson can enter Agreements but still lack invoice posting authority.
+A finance user can have read access to Inventory without permission to change stock. A salesperson can enter Agreements but still lack permission to post an Invoice.
 
 ## Related articles
 

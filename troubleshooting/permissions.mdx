@@ -19,19 +19,19 @@ Use this order so you fix the real layer.
 
 ## Example: user sees Invoices but cannot post
 
-The Agreements area may be available and the invoice may be visible, while `invoice.manage` or the workspace posting entitlement is missing. Giving broader record scope would not fix that problem.
+The Agreements area may be available and the invoice may be visible while your role does not allow invoice posting or the workspace plan does not include the required capability. Giving broader record visibility would not fix that problem.
 
 ## Example: user can edit deals but cannot see another rep's deal
 
-The action permission can be valid while record scope remains restricted. Check team or workspace visibility permissions such as `deal.view_all` rather than changing the edit permission.
+You may have permission to edit a Deal but not be able to see records outside your ownership or team. Ask the owner to review your record visibility rather than broadening edit access.
 
 ## Example: Reports is missing entirely
 
-Check the Reports entitlement and enabled product area before changing `report.view`.
+Check whether the plan includes Reports and whether the product area is enabled before changing the user's report access.
 
-## If the button exists but the backend rejects the action
+## The action is visible but does not complete
 
-Refresh the page and check the workspace, role, scope, and record state. Lynka applies the final access decision when the action is submitted. If the result still does not match what the screen shows, report the affected area and action to support.
+Refresh the page and check the workspace, role, record scope, and record status. A control may appear before the latest access or record state has loaded. If the action is still refused, contact Support with the product area, action, and message shown in Lynka.
 
 <CardGroup cols={2}>
   <Card title="Permission reference" href="/reference/permissions">See common permission families and examples.</Card>

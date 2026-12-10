@@ -5,7 +5,7 @@ description: "Check the LeadGen credits included with Free, Pro, and Teams, how 
 keywords: ["LeadGen credits", "lead generation allowance", "LeadGen refund", "LeadGen run cost", "Lynka plan allowance"]
 ---
 
-LeadGen has limited run capacity because each generation run consumes a metered resource. Lynka tracks that capacity separately from ordinary CRM record creation.
+LeadGen searches use credits. Creating or updating a normal Sales record does not use LeadGen credits.
 
 This page explains the behavior and the current commercial rules.
 
@@ -15,7 +15,7 @@ LeadGen capacity can come from the allowance included with a plan or from purcha
 
 ## Current LeadGen credits by plan
 
-**Free Forever:** 3 LeadGen credits once. Free users can buy additional LeadGen credit top-ups.
+**Free Forever:** 3 LeadGen credits once. Free users can buy additional LeadGen credit top-ups in packs of 10 or 25 credits.
 
 **Pro:** 15 LeadGen credits each month.
 
@@ -29,37 +29,27 @@ Lynka keeps the balances distinct so plan-included and purchased credits are not
 
 Lynka records the number of credits charged for a run rather than assuming every run costs exactly one credit. Check the current product UI for the credit cost of a particular run mode.
 
-Do not build internal team procedures around an old copied number from documentation.
+Check the cost shown in Lynka before each run because the cost depends on the selected mode.
 
 ## When capacity is charged
 
-The backend validates access and consumes the required capacity as part of the run lifecycle. Browser counters are helpful for the user, but the backend remains authoritative if another run has already used the remaining allowance.
+When you start a search, Lynka checks your access and available balance, then applies the credit cost shown for that search. If another user starts a run first and uses the remaining balance, refresh the page before trying again.
 
 ## Refunds
 
-The current finalization logic refunds a charged run when its final status is:
-
-- `failed`
-- `no_results`
-- `canceled`
-
-and the run has not already been refunded.
-
-If the charge came from the plan, Lynka restores the applicable plan or bonus ledger. If the charge came from a credit grant, Lynka restores that grant's remaining balance.
-
-This protects customers from losing charged capacity when a run does not complete as usable prospecting work.
+If a charged search fails, is canceled, or completes without results, Lynka restores eligible credits to the balance used for that run. Check the run status and your current balance before retrying.
 
 ## What is not a refund condition
 
-A completed run that returns prospects you personally decide not to use is different from a backend run finalized with no results.
+A completed search that returns prospects is not refunded just because you decide not to contact or keep those prospects.
 
 Targeting quality is still your responsibility. If the run completed normally, changing your mind about the market is not the same as a failed job.
 
 ## Why the balance can differ between two screens
 
-If you ever see a stale number immediately after a run, refresh the relevant LeadGen state before assuming the backend charge is wrong. The server-side balance is the authoritative value.
+If the balance looks out of date immediately after a search, refresh LeadGen and check the run status.
 
-If the mismatch persists, keep the run identifier and report the issue through Support so the charge source and refund state can be inspected.
+If the mismatch persists, contact Support and include the approximate time of the search, its visible status, and the credit balance you see. Do not include passwords or access tokens.
 
 <Card title="View current plans" href="https://lynkacrm.com/pricing" icon="external-link" cta="Open pricing" arrow="true">
   Check current prices, included users, and plan packaging on the website.

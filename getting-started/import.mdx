@@ -1,7 +1,7 @@
 ---
-title: "Import existing data"
-description: "Prepare data for import, avoid duplicates and verify the records after processing."
-keywords: ["import", "existing", "data", "prepare", "avoid", "duplicates", "verify", "records", "after", "processing"]
+title: "Import data into Lynka CRM"
+description: "Prepare CSV data, map fields, handle duplicates, and verify imported CRM records in Lynka."
+keywords: ["import data into CRM", "CSV CRM import", "import leads to Lynka", "CRM data migration", "duplicate records in import"]
 ---
 
 Imports are useful when you already have CRM data outside Lynka. They are also one of the fastest ways to create a messy workspace if you upload before deciding how ownership, statuses and duplicates should work.
@@ -17,7 +17,7 @@ If your role does not have the import permission for that entity, the import act
     Import a small representative file first. Use rows that include normal records, missing optional fields and at least one value you expect to map to a status or owner.
   </Step>
   <Step title="Review mapping and validation">
-    Map the incoming columns to Lynka fields. Upload validation checks file type, extension agreement, size and server side checks where supported. Fix validation problems before attempting a larger batch.
+    Map the incoming columns to Lynka fields. Lynka checks the file type, matching extension, size, and supported file-content requirements. Fix validation problems before attempting a larger batch.
   </Step>
   <Step title="Process the sample">
     Let Lynka create the records, then open the resulting list. Search for several imported names instead of assuming a successful upload means every row became a valid record.

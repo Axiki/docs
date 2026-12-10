@@ -5,9 +5,9 @@ description: "Control create, edit, assign, post, export, reopen, void, and othe
 keywords: ["permissions", "action permission", "invoice post permission", "deal reopen permission", "lead assign permission", "report export"]
 ---
 
-Product area access gets a user through the door. Action permissions decide what the user can actually do with records inside that area.
+Product area access lets a user open part of Lynka. Action permissions decide what the user can do with records there.
 
-Lynka applies role permissions within the current workspace and combines them with product-area access, record scope, and record-state rules.
+Lynka combines the user's role with product-area access, record visibility, and the record's current status.
 
 ## Why permissions are granular
 
@@ -15,18 +15,15 @@ The same person may need to view a record without being allowed to change its fi
 
 Examples from the live permission model include:
 
-| Area | Example permissions |
+| Area | Actions an owner can control |
 |---|---|
-| Leads | `lead.create`, `lead.edit`, `lead.assign`, `lead.delete`, `lead.view_all` |
-| Deals | `deal.create`, `deal.edit`, `deal.assign`, `deal.view_all`, `deal.reopen_closed` |
-| Quotes | `quote.create`, `quote.edit`, `quote.void`, `quote.view_all` |
-| Invoices | `invoice.create`, `invoice.manage`, `invoice.view_all` |
-| Journals | `accounting.view`, `journal.entry.create`, `journal.entry.edit`, `journal.entry.post`, `journal.entry.unpost`, `journal.entry.delete` |
-| Bills | `bill.create`, `bill.post`, `bill.void`, `bill.delete`, `bill.view` |
-| Periods | `period.view`, `period.close`, `period.reopen` |
-| Reports | `report.view`, `report.export`; financial reports also use `financial.report.view` and `financial.report.export` |
-| Tickets | `ticket.create`, `ticket.edit`, `ticket.assign` |
-| Teams | `team.manage` |
+| Leads and Deals | Create, edit, assign, widen visibility, and reopen closed Deals where available |
+| Quotes and Invoices | Create or edit documents, post Invoices, record payments, void documents, and view records beyond ordinary scope |
+| Journals and Bills | Create, edit, post, reverse, void, or delete financial records |
+| Accounting periods | View, close, or reopen a period |
+| Reports | Open reports and export data where those controls are available |
+| Tickets | Create, edit, and assign support work |
+| Teams | Manage membership and team settings |
 
 ## Sensitive permissions to review carefully
 
@@ -42,7 +39,7 @@ Examples from the live permission model include:
 
 ## Testing an access change
 
-After changing permissions, test with the affected user account or a controlled role test. Check both navigation and the actual action. The server must reject a forbidden operation even if a stale frontend button is still visible.
+After changing permissions, test with the affected user account. Check both what appears in navigation and whether the intended action is available on a record the user is allowed to see. A visible control does not guarantee that the record's status permits the action.
 
 After changing access, refresh the affected page before testing every surface so the new decision is displayed consistently.
 

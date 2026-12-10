@@ -1,31 +1,54 @@
 ---
-title: "Connect Lynka to an external AI client with MCP"
-description: "Connect a compatible AI client to Lynka's MCP server using OAuth 2.1, discover the tools available to your account, and understand permission checks."
-keywords: ["Lynka MCP", "Lynka Model Context Protocol", "MCP server", "connect AI client to CRM"]
+title: "Lynka CRM MCP server for AI agents"
+description: "Connect an AI agent to Lynka CRM with OAuth, discover the tools available to your account, and understand MCP permissions and confirmations."
+keywords: ["CRM MCP server", "CRM for AI agents", "Lynka CRM MCP", "AI agent CRM integration", "MCP OAuth"]
 ---
 
-Lynka provides a remote [Model Context Protocol](https://modelcontextprotocol.io/) server for compatible external AI clients. The server gives the client access to Lynka tools allowed for the authenticated user and workspace.
+Lynka CRM provides a remote MCP server for AI agents and other compatible clients. After OAuth sign-in, a client can discover the tools available to that user and workspace and call them within the user's existing permissions.
 
 **MCP endpoint:** `https://api.lynkacrm.com/mcp`
+**Transport:** Streamable HTTP
+**Authentication:** OAuth 2.1
 
-The MCP server is separate from [Lynn](/lynn/overview), the assistant built into Lynka. The two have different interfaces and tool catalogs. Do not assume an action available in Lynn is also exposed through MCP.
+The MCP server gives external AI clients access to authorized CRM tools. It is separate from [Lynn](/lynn/overview), Lynka's built-in AI business assistant. The catalogs can differ, so use the authenticated MCP tool list for the client you connect.
 
-## What happens when you connect
+## How a client connects
 
-1. Add Lynka's MCP endpoint to a client that supports remote MCP over Streamable HTTP and OAuth 2.1.
-2. Sign in to Lynka and approve the connection in the authorization flow.
-3. The client asks Lynka for the tools available to that authenticated connection.
-4. Lynka checks the user's active workspace access and permissions when a tool is called.
-5. Sensitive changes require confirmation before Lynka applies them.
+```mermaid
+sequenceDiagram
+    participant U as Lynka user
+    participant C as External AI client
+    participant L as Lynka MCP server
+    U->>C: Add the Lynka MCP endpoint
+    C->>L: Discover OAuth authorization
+    L-->>C: Return authorization details
+    C->>U: Open Lynka sign-in and consent
+    U->>C: Approve access
+    C->>L: Initialize MCP session
+    C->>L: Request tools/list
+    L-->>C: Return tools for this connection
+```
 
-The available catalog can differ by workspace, release, enabled product areas, and user permissions. The authenticated connection's `tools/list` response is the complete current catalog for that connection. See [connect a client](/mcp/connect) and the [tool reference](/mcp/tool-reference).
+The exact labels in the client vary. The protocol sequence is the same: authenticate the user, initialize MCP, discover the tools, and call only a tool included in the returned catalog.
 
-## Access and safety
+## Use Lynka CRM with an AI agent
 
-Authentication identifies the Lynka user. It does not grant access to every workspace record or action. Existing product access, role permissions, and record scope continue to apply.
+An AI sales agent can use the tools available to its connection to search Leads and Deals, prepare follow-up, review customer documents, or update records. Lynka limits each call to the connected user's workspace, record visibility, and permissions. Marking a deal Won or Lost requires explicit user confirmation.
 
-Some tools only read or search information. Tools that can change records are subject to Lynka's permission checks and confirmation flow. Review the operation and its target before confirming it in your MCP client or Lynka authorization experience.
+The authenticated `tools/list` response is the exact catalog for a connection. It includes tool names, descriptions, input schemas, and any read or write annotations.
 
-Never share an authorization token in a prompt, support message, or public document. Disconnect the server from the AI client if you no longer want it to access Lynka.
+The catalog is filtered by workspace, release availability, enabled product areas, and the signed-in user's access. A tool declared inside Lynka is not automatically part of the external MCP catalog. See [the tool reference](/mcp/tool-reference) for discovery and call examples.
 
-For public integration details, see [Lynka Developers](https://lynkacrm.com/developers), the [OpenAPI document](https://lynkacrm.com/openapi.json), and the [API permissions reference](https://lynkacrm.com/api-permissions.json).
+## Permissions and confirmation
+
+OAuth identifies the Lynka user. It does not grant access to every workspace or record. Lynka checks current membership, workspace context, action permissions, and record scope when a tool is called.
+
+Read tools return information the user can access. Sensitive write tools require explicit confirmation before Lynka applies the change. Review the operation and target in the client flow, then confirm only if the details are correct. See [MCP permissions and confirmations](/mcp/permissions-and-confirmations).
+
+## Connect and troubleshoot
+
+- [Connect Claude, ChatGPT, Cursor, or another MCP client](/mcp/connect)
+- [Discover tools and send requests](/mcp/tool-reference)
+- [Resolve connection or tool errors](/mcp/troubleshooting)
+
+Lynka publishes machine-readable integration details at [Lynka Developers](https://lynkacrm.com/developers), the [MCP server descriptor](https://lynkacrm.com/.well-known/mcp.json), the [OpenAPI document](https://lynkacrm.com/openapi.json), and the [API permissions reference](https://lynkacrm.com/api-permissions.json).

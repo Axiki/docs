@@ -1,44 +1,85 @@
 ---
-title: "Use Lynn in your Lynka workspace"
-description: "Ask Lynn about sales, customers, invoices, stock, support, and other Lynka records. Learn how access, approvals, and monthly usage work."
-keywords: ["Lynka Lynn", "Lynn assistant", "Lynka AI assistant", "business assistant", "Lynn usage"]
+title: "Lynn: AI business assistant for Lynka CRM"
+description: "Use Lynn, Lynka CRM's AI business assistant, to find records, review Sales and business information, prepare supported actions for confirmation, and schedule reminders."
+keywords: ["AI business assistant", "Lynka CRM assistant", "AI CRM assistant", "Lynn Chat", "small business AI assistant"]
 ---
 
-Lynn is the assistant built into Lynka. Use it to ask questions about work in your workspace, find records, prepare changes, and follow up on business activity. Lynn is available on Pro and Teams when enabled for the workspace.
+Lynn is the AI business assistant built into the Lynka web and mobile apps. Ask about CRM records, prepare a supported business action, or arrange a reminder. Lynn uses the same workspace data and access rules as the rest of Lynka.
 
-Lynn uses your existing Lynka access. It cannot give you records or actions your account is not allowed to use. Review every proposed change in the confirmation card before approving it.
+Pro and Teams include Lynn when the feature is enabled for the workspace. Free Forever does not include Lynn. See [plans and capabilities](/workspace/plans) for the monthly usage limits.
 
-## What Lynn can help with
+## Choose a Lynn view
 
-Depending on your installed product areas and permissions, Lynn can help you:
+<Tabs>
+  <Tab title="Chat">
+    Ask about records or request a supported action. Lynn can use the records and product areas your account can access. For changes, Lynn shows a confirmation card so you can review the proposal before it is applied. Start with [how to ask Lynn](/lynn/chat-and-actions).
+  </Tab>
+  <Tab title="Priorities">
+    Review severity-graded attention items from Lynka records, such as overdue invoices, deals that need follow-up, or low stock. Open the source record, verify its current state, then decide what to do. See [review priorities](/lynn/priorities).
+  </Tab>
+  <Tab title="Assignments">
+    Create a one-time reminder, a daily digest, or a watch for a record or portfolio. Scheduled assignments check for work and notify you. They do not make record changes on their own. See [create an assignment](/lynn/assignments).
+  </Tab>
+</Tabs>
 
-- Review Leads, Deals, companies, customers, activities, and pipeline progress.
-- Prepare follow-up tasks, reminders, and customer messages.
-- Draft quotes or invoices from existing records and details you provide.
-- Review products, stock, suppliers, purchase orders, and goods receipts.
-- Find invoice, payment, journal, support ticket, campaign, and report information.
-- Start supported LeadGen work using your separate LeadGen credit balance.
+## How an action reaches your records
 
-The available actions depend on the workspace and the signed-in user's permissions. See [what you can ask Lynn to do](/lynn/chat-and-actions).
+```mermaid
+flowchart LR
+    A[Ask Lynn] --> B[Find records in your access scope]
+    B --> C[Answer or prepare a proposal]
+    C --> D{Would this change a record?}
+    D -->|No| E[Review the answer]
+    D -->|Yes| F[Check the confirmation card]
+    F --> G{Confirm?}
+    G -->|Yes| H[Lynka validates and applies the action]
+    G -->|No| I[No change is made]
+```
 
-## Where to find Lynn
+The confirmation is part of the action. Lynn does not apply the proposed change before you approve it. Your role and record access still apply after confirmation. See [approvals and permissions](/lynn/approvals-permissions).
 
-Open Lynn from the assistant entry in Lynka. On mobile, use the Lynn screens for Chat, Priorities, and Assignments. The exact placement can differ by layout and workspace access.
+## Business work Lynn can help with
 
-Start a conversation with a specific request and enough context to identify the records involved. Lynn can ask you to clarify missing details rather than guessing.
+The available actions depend on the product areas enabled for the workspace and the permissions on your account.
 
-## Review before changes are made
+| Work area | Useful requests |
+| --- | --- |
+| Sales | Review Leads and Deals, prepare follow-up, summarize customer history, or inspect pipeline activity. |
+| Agreements | Draft a quote from an existing deal, review invoice status, or prepare customer follow-up. |
+| Inventory and purchasing | Find products that need attention, review supplier or purchase-order context, and prepare receiving work. |
+| Accounting | Find bills, journals, receivables, or reports and summarize the records you can access. |
+| Marketing | Review campaign context and related lead activity. |
+| Support | Find tickets that need a response and summarize their customer history. |
+| Reports | Ask a question about supported report information and open the source records to verify details. |
+| LeadGen | Start a supported prospect search from chat. LeadGen runs use LeadGen credits, separate from Lynn usage. |
 
-For actions that change business records, Lynn presents the proposed details for review. Check the customer, amounts, dates, products, and other important fields, then confirm or cancel. The action is not completed until you approve it. Existing Lynka permissions and validation still apply after approval.
+Open a workflow guide for practical prompts and limits:
 
-Lynn cannot confirm that money was received, invent prices or tax details, or replace your review of financial decisions. Use the source record and your normal business controls for those decisions.
+- [Sales with Lynn](/lynn/sales)
+- [Quotes, invoices, and accounting with Lynn](/lynn/agreements-accounting)
+- [Inventory and purchasing with Lynn](/lynn/inventory-and-purchasing)
+- [Marketing, Support, and Reports with Lynn](/lynn/marketing-support-reports)
+
+## Give Lynn enough context
+
+Name the business outcome, the record or customer, and any detail that affects the result. If you want Lynn to use a value already recorded in Lynka, say so. If you want a new value, provide it and review it before approval.
+
+For example, “Prepare a quote for the open deal with [company], using the products and prices on the deal. Show the line items before saving” gives Lynn a record to use and tells you what to check. “Make a quote” leaves the customer, source, and products unclear.
+
+Lynn can ask a follow-up question when it cannot identify the right record or when important details are missing. If the answer depends on current payment, stock, or customer information, open the linked record before acting on it.
+
+## Voice on mobile
+
+In mobile Chat, record a voice prompt and Lynka transcribes it into a draft for Lynn. Transcription requires an internet connection. On Android, you can download the optional voice pack while online and then play Lynn's replies offline. Voice playback does not make the underlying records available offline by itself.
+
+See [Lynka on desktop and mobile](/getting-started/mobile-desktop) for the other mobile workflows.
 
 ## Monthly usage
 
-Pro includes 100 Lynn usage units per month. Teams includes 350 units per month. The allowance is shared across the workspace and renews monthly. Free Forever does not include Lynn. LeadGen credits are separate and are used for LeadGen runs, including runs started with Lynn.
+Pro includes 100 Lynn usage units each month. Teams includes 350 units each month. The allowance is shared across the workspace, not assigned separately to each seat. Free Forever has no included Lynn allowance.
 
-Check the usage meter in Lynka for the workspace's current balance. For plan limits and subscription details, see [plans and capabilities](/workspace/plans).
+LeadGen uses a separate credit balance. A LeadGen run requested in Chat uses LeadGen credits for the search and Lynn usage for the assistant request. Check [usage and troubleshooting](/lynn/usage-and-troubleshooting) for how the two balances differ.
 
-## Lynn and external AI clients
+## Lynn and MCP are separate
 
-Lynn is the assistant inside Lynka. The [Lynka MCP server](/mcp/overview) is a separate connection for compatible external AI clients. Its available tools are discovered after authentication and can differ from Lynn's built-in capabilities.
+Lynn is the assistant inside Lynka. MCP connects a compatible external AI client to Lynka's remote server. The authenticated MCP tool list is filtered for that connection and may not match Lynn's built-in actions. For connection instructions, see [external AI clients with MCP](/mcp/overview).

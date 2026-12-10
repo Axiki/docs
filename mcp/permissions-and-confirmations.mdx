@@ -1,0 +1,40 @@
+---
+title: "Lynka CRM MCP permissions and confirmations"
+description: "Learn how the Lynka CRM MCP server applies user access, record visibility, action permissions, and confirmation to AI client tool calls."
+keywords: ["CRM MCP permissions", "Lynka CRM access control", "MCP write confirmation", "AI agent CRM access", "OAuth workspace access"]
+---
+
+An MCP connection acts as the Lynka user who authorized it. OAuth confirms the user's identity; it does not give the client broader access than that user has in Lynka.
+
+## How Lynka checks a tool call
+
+For each tool call, Lynka applies the user's current workspace membership and the permissions and record access rules for that action. The client may receive an error when the user is not a member of the selected workspace, lacks access to a product area, cannot see the record, or cannot perform the requested action.
+
+The available tool catalog is filtered for the connection, but catalog visibility does not guarantee that a write will succeed. Lynka checks the action again when it is called.
+
+## Read operations
+
+Read tools can return information available to the authenticated user. Do not ask an external client to retrieve customer or financial information unless you have access to it and a business reason to use it. Treat the tool result as workspace data and handle it according to your organization's privacy practices.
+
+## Write operations and confirmation
+
+Sensitive changes require explicit human confirmation. The client may present a confirmation flow or relay a confirmation request from Lynka. Review the tool name, target record, and proposed values. Confirm only when they match the intended action.
+
+If a call says confirmation is required, complete that step in the client. Do not send the same write again to bypass confirmation. If no confirmation interface is available, stop and use the Lynka web or mobile app to complete the action.
+
+After confirmation, Lynka still applies normal permissions and record rules. A confirmation cannot post an invoice for a user without posting access, change a closed record outside its workflow, or grant access to records the user cannot see.
+
+## Lynn confirmations are separate
+
+The approval card shown in Lynn applies to a proposal made by the built-in assistant. MCP uses the external client's tool call and confirmation flow. Both require a human decision for sensitive changes, but their interfaces and available actions differ.
+
+Teams approval workflows are another separate feature. They route a business record for another person to review when configured. An MCP or Lynn confirmation is not the same as a manager approval. See [Lynn approvals](/lynn/approvals-permissions) and [Teams approvals](/teams/approvals/using-approvals).
+
+## Protect the OAuth grant
+
+- Approve connections only from clients you recognize.
+- Do not paste an OAuth access token into a prompt or tool argument.
+- Remove the server from a client and revoke its Lynka authorization when you no longer use it.
+- Contact the workspace owner if you see an unexpected connection or action.
+
+Lynka enforces workspace usage limits on MCP calls. The exact limit is not published as a user-configurable setting. If a call is rejected for usage, read the response for the available retry timing.
