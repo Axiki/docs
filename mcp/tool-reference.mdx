@@ -1,0 +1,38 @@
+---
+title: "Discover Lynka MCP tools and confirm actions"
+description: "Use MCP tool discovery as the complete live reference for Lynka tools. Understand catalog filtering, read and write behavior, permissions, and confirmations."
+keywords: ["Lynka MCP tools", "tools/list", "tools/call", "MCP tool permissions", "MCP confirmations"]
+---
+
+## The live catalog is the tool reference
+
+After authentication, ask the MCP client to list Lynka's tools. MCP's `tools/list` response contains the available tool names, descriptions, input schemas, and any annotations supplied for that connection. It is the complete current reference for the authenticated user and workspace.
+
+The catalog is filtered. It can vary by workspace, product access, user permissions, and Lynka release. A tool described in general integration material may not appear for your connection. Do not treat internal Lynn capabilities or every tool declared by Lynka as publicly available MCP tools.
+
+For the public integration contract, see [Lynka's OpenAPI document](https://lynkacrm.com/openapi.json), [API permissions reference](https://lynkacrm.com/api-permissions.json), and [developer information](https://lynkacrm.com/developers). Those pages describe the public integration surface; the authenticated `tools/list` result tells you what your client can call now.
+
+## Tool call sequence
+
+Use the tool names and JSON input schema returned by `tools/list`. A client sends a tool invocation with MCP's `tools/call` method and the selected tool name and arguments. Do not reuse guessed names or arguments from a different workspace or an older example.
+
+At a high level, the available tools cover user-facing Lynka work such as:
+
+- Finding and reviewing CRM records and business activity.
+- Preparing supported changes to sales, agreements, inventory, purchasing, finance, support, and marketing records.
+- Reading selected reports or workspace information.
+- Using LeadGen where enabled and where the account has credits.
+
+This is a description of product areas, not a promise that every category or action is available to every connection. The live catalog provides the exact operations and fields.
+
+## Permissions and confirmation
+
+Lynka checks the authenticated user's active workspace membership and permissions when a tool is called. A tool appearing in the catalog does not bypass record scope or action permissions.
+
+Read-only calls return the information the user is allowed to see. For sensitive write calls, Lynka may require an explicit confirmation before applying the change. Review the target record, values, and effect shown by the client. Confirm only when they are correct. If a call returns a confirmation request, complete that confirmation in the client flow; do not repeat the write as a way to skip it.
+
+Lynka also applies workspace usage limits to MCP calls. If a limit is reached, the response explains that the request cannot continue and when usage becomes available again. Do not place credentials or authorization tokens in tool arguments.
+
+## MCP and Lynn are different interfaces
+
+Lynn is Lynka's built-in assistant and has its own chat, Priorities, and Assignments. MCP lets an external AI client discover and call the tools exposed to its authorized Lynka connection. A similar business outcome does not mean the two have identical tools, prompts, usage, or confirmation screens. See [Lynn's supported actions](/lynn/chat-and-actions) for the in-product assistant.

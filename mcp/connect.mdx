@@ -1,0 +1,29 @@
+---
+title: "Connect an MCP-compatible client to Lynka"
+description: "Add Lynka's remote MCP server to a compatible AI client, sign in with OAuth 2.1, and check that the connection can discover its tools."
+keywords: ["connect Lynka MCP", "MCP OAuth 2.1", "remote MCP setup", "Lynka AI integration"]
+---
+
+Before you start, use an AI client that supports remote MCP servers over Streamable HTTP and OAuth 2.1. Sign in to the Lynka account and workspace you want the client to use.
+
+## Add the server
+
+1. In your AI client, open its MCP server or connector settings.
+2. Add a remote server with this URL: `https://api.lynkacrm.com/mcp`.
+3. Select OAuth sign-in when prompted. Lynka provides the authorization details through OAuth discovery.
+4. Sign in to Lynka and review the access request. Approve it only if you recognize the client and want it to connect.
+5. Return to the client and refresh or list the available tools.
+
+The exact labels vary by client. Do not paste a Lynka password or session token into a generic API key field. If the client asks for manual OAuth registration details, use the current instructions on [Lynka Developers](https://lynkacrm.com/developers).
+
+## Check the connection
+
+Ask the client to list the tools supplied by the server. The client should complete MCP initialization and then request `tools/list`. The returned names, descriptions, and input schemas are the current reference for that signed-in connection.
+
+If no tools appear, confirm that the client completed OAuth, is connected to the endpoint above, and has refreshed its MCP catalog. A tool may also be unavailable because the workspace does not have the related area enabled or your user lacks access.
+
+## Disconnect
+
+Remove or disable the Lynka server in the AI client's MCP settings. If Lynka presents a connected-apps or authorization screen, revoke the client there as well. Removing a server from a client prevents that client from using the saved connection; revoking authorization invalidates the Lynka grant.
+
+For the live tool discovery and confirmation behavior, see [MCP tool reference](/mcp/tool-reference). To use the built-in assistant instead, open [Lynn](/lynn/overview).

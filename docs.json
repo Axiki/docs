@@ -360,6 +360,25 @@
         ]
       },
       {
+        "group": "Lynn assistant",
+        "root": "lynn/overview",
+        "directory": "card",
+        "pages": [
+          "lynn/chat-and-actions",
+          "lynn/priorities",
+          "lynn/assignments"
+        ]
+      },
+      {
+        "group": "Connect an AI assistant (MCP)",
+        "root": "mcp/overview",
+        "directory": "card",
+        "pages": [
+          "mcp/connect",
+          "mcp/tool-reference"
+        ]
+      },
+      {
         "group": "Reference",
         "directory": "accordion",
         "pages": [

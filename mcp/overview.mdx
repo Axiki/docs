@@ -1,0 +1,31 @@
+---
+title: "Connect Lynka to an external AI client with MCP"
+description: "Connect a compatible AI client to Lynka's MCP server using OAuth 2.1, discover the tools available to your account, and understand permission checks."
+keywords: ["Lynka MCP", "Lynka Model Context Protocol", "MCP server", "connect AI client to CRM"]
+---
+
+Lynka provides a remote [Model Context Protocol](https://modelcontextprotocol.io/) server for compatible external AI clients. The server gives the client access to Lynka tools allowed for the authenticated user and workspace.
+
+**MCP endpoint:** `https://api.lynkacrm.com/mcp`
+
+The MCP server is separate from [Lynn](/lynn/overview), the assistant built into Lynka. The two have different interfaces and tool catalogs. Do not assume an action available in Lynn is also exposed through MCP.
+
+## What happens when you connect
+
+1. Add Lynka's MCP endpoint to a client that supports remote MCP over Streamable HTTP and OAuth 2.1.
+2. Sign in to Lynka and approve the connection in the authorization flow.
+3. The client asks Lynka for the tools available to that authenticated connection.
+4. Lynka checks the user's active workspace access and permissions when a tool is called.
+5. Sensitive changes require confirmation before Lynka applies them.
+
+The available catalog can differ by workspace, release, enabled product areas, and user permissions. The authenticated connection's `tools/list` response is the complete current catalog for that connection. See [connect a client](/mcp/connect) and the [tool reference](/mcp/tool-reference).
+
+## Access and safety
+
+Authentication identifies the Lynka user. It does not grant access to every workspace record or action. Existing product access, role permissions, and record scope continue to apply.
+
+Some tools only read or search information. Tools that can change records are subject to Lynka's permission checks and confirmation flow. Review the operation and its target before confirming it in your MCP client or Lynka authorization experience.
+
+Never share an authorization token in a prompt, support message, or public document. Disconnect the server from the AI client if you no longer want it to access Lynka.
+
+For public integration details, see [Lynka Developers](https://lynkacrm.com/developers), the [OpenAPI document](https://lynkacrm.com/openapi.json), and the [API permissions reference](https://lynkacrm.com/api-permissions.json).
