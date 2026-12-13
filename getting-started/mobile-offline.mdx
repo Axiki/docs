@@ -1,0 +1,55 @@
+---
+title: "Work offline in the Lynka mobile app"
+description: "See which Lynka mobile records and actions work offline, how queued changes sync, and how to recover a failed change or quote signature."
+keywords: ["Lynka offline mode", "offline CRM mobile", "mobile offline sync", "offline quote signature", "queued changes"]
+---
+
+Lynka mobile keeps selected records on the device and queues a limited set of changes when the network is unavailable. A queued change is not yet saved to the shared workspace. Check its sync status before another person relies on it.
+
+## What you can read offline
+
+The app can display recently cached pages for Leads, Deals, Quotes, Invoices, Companies, and Contacts. A record you opened earlier may also have a saved detail view. The cache is not a complete or continuously current copy of the workspace. Check the record again after reconnecting before acting on a date, balance, owner, or status that may have changed.
+
+## Changes that can wait for a connection
+
+The mobile app can queue these actions:
+
+| Action | Offline behavior |
+| --- | --- |
+| Create a Lead | Saved as a pending local change, then created in the workspace after sync. |
+| Change a Lead status or qualify a Lead | Queued. Qualification still runs the normal readiness checks when it reaches the service. |
+| Add a note | Queued for the selected record. |
+| Create or complete an Activity | Queued until the device reconnects. |
+| Save a Quote draft | Draft changes remain pending until synchronization. |
+| Sign a Quote | The signature is recorded locally and remains pending verification until it syncs. |
+| Save an Invoice draft | The draft remains pending until synchronization. |
+| Capture supported attachments | The upload waits until the device can reach Lynka. |
+
+Ordinary edits to existing Lead fields, Lead assignment, quote sending, invoice posting, payment recording, stock counts, goods receiving, supplier returns, and Lynn chat require a connection. The offline queue does not make every mobile screen available offline.
+
+## See whether a change has synced
+
+1. Reconnect to the internet and open Lynka with the same account and workspace.
+2. Check the sync banner. It reports pending, syncing, failed, or conflicting changes and opens the queue for review.
+3. Wait until the item reports completion before relying on the record from another device.
+4. Reopen the record online and confirm its saved values or status.
+
+If an item failed, review the message and current record first. Correct the source problem, then retry. Avoid submitting the same action again before checking whether the first attempt reached the workspace.
+
+For a conflict, compare the server's current record with the pending change. Keep only the information that should remain, then resolve the conflict from the queue. A quote signature may need to be captured again if the commercial terms changed after the offline copy was saved.
+
+## Offline Quote signatures
+
+The app can capture a Quote signature while offline when the Quote and its signature snapshot are already available on the device. The signed document is provisional until Lynka reconnects and verifies it against the current Quote. If the Quote's commercial terms changed while the device was offline, the signature is not applied to the changed version. Review the Quote and sign again when prompted.
+
+Do not treat a locally captured signature as a completed acceptance until sync has finished and the Quote shows the resulting saved status.
+
+## Protect pending work
+
+Pending changes are stored on the device. Signing out or switching to another workspace clears that account's local queue. Before signing out, changing account, reinstalling Lynka, or clearing app storage, reconnect and resolve pending items. If the device is lost or its local data is removed before synchronization, unsynced work may not be recoverable.
+
+## Mobile inventory actions
+
+Inventory lists and details may show cached information, but stock control and procurement changes require an active connection. In particular, do not treat a displayed offline quantity as a live stock position. Reconnect before counting, adjusting, receiving, releasing held stock, or returning goods to a supplier.
+
+See [Lynka on desktop and mobile](/getting-started/mobile-desktop) for navigation and [stock control counts and adjustments](/product/inventory/products/stock-counts-adjustments) for the connected workflow.

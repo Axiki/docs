@@ -33,6 +33,7 @@
           "getting-started/setup",
           "getting-started/navigation",
           "getting-started/mobile-desktop",
+          "getting-started/mobile-offline",
           "getting-started/import"
         ]
       },
@@ -173,6 +174,7 @@
             "pages": [
               "product/inventory/products/create-product",
               "product/inventory/products/stock-levels",
+            "product/inventory/products/stock-counts-adjustments",
               "product/inventory/products/reorder-stock",
               "product/inventory/products/product-margin"
             ]
@@ -199,7 +201,8 @@
             "pages": [
               "product/inventory/goods-receipts/create-goods-receipt",
               "product/inventory/goods-receipts/post-goods-receipt",
-              "product/inventory/goods-receipts/damaged-on-hold"
+            "product/inventory/goods-receipts/damaged-on-hold",
+            "product/inventory/goods-receipts/supplier-returns"
             ]
           }
         ]
@@ -213,6 +216,7 @@
             "group": "Ledger",
             "pages": [
               "product/accounting/chart-of-accounts",
+            "product/accounting/product-account-mapping",
               "product/accounting/ledger",
               "product/accounting/journals/create-journal-entry",
               "product/accounting/journals/post-reverse",

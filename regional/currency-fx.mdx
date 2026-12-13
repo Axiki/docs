@@ -27,6 +27,14 @@ Cross-currency reporting needs a valid exchange rate or defensible stored base a
 
 If a historical record cannot be normalized because no valid rate exists, the correct behavior is to surface the missing FX condition rather than fabricate a converted total.
 
+## Review closing rates and FX differences
+
+For a period-end review, open **Accounting > Reports > FX Difference Check**. Set the as-of date, enter the closing rate for each quote currency in the direction shown beside the field, and save the rate. You can save one currency at a time or save all entered rates. Check the date and rates before choosing **Run FX Calculation**, which posts a year-end revaluation.
+
+The report lists posted revaluation runs and separates realized from unrealized FX amounts in the workspace base currency. Only posted runs affect the financial statements. This view does not offer an edit action for posted runs. If a generated accounting entry needs correction, review it with your finance lead and use the supported [journal reversal workflow](/product/accounting/journals/post-reverse) where appropriate.
+
+Users need financial report access to open this view. If a rate is missing or the calculation fails, confirm the quote currency, the as-of date, and that each entered rate is positive. Contact the workspace finance administrator if you cannot open the report or run the calculation.
+
 ## Why two users can disagree about a number
 
 Before treating a currency total as wrong, compare:
@@ -49,3 +57,5 @@ If the change affects posted financial records, follow your finance control proc
 The documentation uses examples from multiple currencies and regions on purpose. The product should not imply that GHS, USD, EUR, GBP, AED, SAR, or another currency is universally correct.
 
 Your workspace configuration decides the accounting context.
+
+For product revenue, stock value, and stock adjustment defaults, see [Product Accounting account mappings](/product/accounting/product-account-mapping).

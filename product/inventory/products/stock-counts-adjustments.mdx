@@ -1,0 +1,40 @@
+---
+title: "Count stock and record adjustments"
+description: "Run a stock count in Lynka, review the variance against recorded quantity, post a count, or enter a reasoned one-product adjustment."
+keywords: ["inventory stock count", "cycle count", "stock adjustment", "inventory correction", "physical stock count", "stock variance"]
+---
+
+Use **Stock control** to compare a physical count with Lynka's recorded stock position. A count records what you found and posts the difference. Use an adjustment for a specific known change that should be recorded without counting a group of products.
+
+## Post a stock count
+
+1. Open **Inventory > Stock control** and start a count.
+2. Select the products included in the count. Review the expected quantity shown for each product.
+3. Enter the physical quantity for every selected product. Zero is a valid count. Leaving a selected row blank prevents the count from moving to review.
+4. Enter a reason, such as cycle count, spot check, or receiving check.
+5. Review expected quantity, counted quantity, and variance for each row.
+6. Correct any entry errors, then confirm and post the count.
+
+For example, if Lynka shows 18 units and the shelf count is 16, enter 16. The review shows a variance of -2. Posting the count records that difference in stock history. It does not change the supplier order or customer invoice that may have contributed to the original stock movement.
+
+## Record a one-product adjustment
+
+Choose an adjustment when you already know the quantity change. Select one product, enter a positive or negative quantity difference, choose a reason, and post the adjustment. The reason is required. Add a note or reference when it helps explain the source document or investigation.
+
+Adjustment reasons include receiving new stock, customer return, damaged or scrapped stock, loss or theft, and inventory count correction. Choose the reason that reflects the actual event. Use a physical count when you need to compare several actual quantities with the recorded positions.
+
+## Review the accounting effect
+
+Stock count differences and inventory cost variances use the configured inventory adjustment account. An owner or finance administrator can review the selection under **Settings > Inventory > Product Accounting**. See [Product Accounting account mappings](/product/accounting/product-account-mapping) before changing ledger defaults.
+
+After posting, review the product's movement history and the stock count record. If the movement does not match the expected and counted quantities, check the product, unit of measure, and reason before submitting another correction.
+
+## Permissions and connection
+
+You need Inventory access and permission to manage stock control. A count or adjustment changes the recorded quantity, so review it before posting. Stock counts and adjustments require an active connection in the mobile app. Offline cached quantities may be stale. See [Work offline in the Lynka mobile app](/getting-started/mobile-offline).
+
+## Related guides
+
+- [Stock levels and movements](/product/inventory/products/stock-levels)
+- [Reorder stock](/product/inventory/products/reorder-stock)
+- [Return received goods to a supplier](/product/inventory/goods-receipts/supplier-returns)

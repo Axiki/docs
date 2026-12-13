@@ -1,0 +1,40 @@
+---
+title: "Set Product Accounting account mappings"
+description: "Choose the accounts Lynka uses for product revenue, cost of goods sold, inventory value, stock adjustments, supplier advances, and deferred delivery revenue."
+keywords: ["product accounting", "inventory account mapping", "COGS account", "inventory asset account", "stock adjustment account", "supplier advance account"]
+---
+
+Product Accounting settings select the ledger accounts Lynka uses when product sales or stock changes create accounting entries. Review these mappings with your finance lead before posting transactions. A wrong account can leave a journal balanced while putting the amount in the wrong part of the reports.
+
+## Open Product Accounting settings
+
+1. Open **Settings** and choose **Inventory > Product Accounting**.
+2. Review the available accounts and the current account choices.
+3. Select accounts that match the purpose and account type described below.
+4. Save the changes and confirm the settings show as saved.
+5. Review the inventory ledger reconciliation panel for stock valuation and ledger differences.
+
+You need permission to manage product accounting settings. The adjustment, advance, and deferred revenue selections can require account-management access. If a selector is disabled or the required account is missing, ask an owner or finance administrator to review your access and Chart of Accounts.
+
+## Choose the account for each product event
+
+| Setting | Account type | Purpose |
+| --- | --- | --- |
+| Revenue account | Revenue or income | Receives revenue when stocked products are sold. |
+| Expense account (COGS) | Expense or cost of goods sold | Records product cost when goods leave stock. |
+| Inventory asset | Asset, not a bank account | Holds the value of on-hand inventory. |
+| Inventory adjustment account | Expense | Records stock count differences and inventory cost variances. |
+| Supplier advance account | Asset | Holds supplier prepayments until they are applied to a bill. |
+| Deferred delivery revenue account | Liability | Holds eligible stocked-goods revenue until customer handover is confirmed. |
+
+The revenue, COGS, and inventory asset selections act as defaults when a product does not have an account override. A configured product override can therefore cause one product to post differently from another.
+
+## Check the Chart of Accounts first
+
+Use accounts with the intended accounting classification. For example, an inventory asset account should be an asset account, and the adjustment account should be an expense account. Do not select a bank account for inventory value. If no suitable account appears, add or correct the account in the [Chart of Accounts](/product/accounting/chart-of-accounts) before returning to Product Accounting.
+
+## Review stock count and posting differences
+
+The inventory adjustment account is used for stock count differences and inventory cost variances. After changing the mapping, review a new stock adjustment and the inventory ledger reconciliation. Historical differences remain visible for review; changing a default does not itself correct an earlier posted entry.
+
+For physical quantity corrections, follow [Count stock and record adjustments](/product/inventory/products/stock-counts-adjustments). For foreign-currency closing rates and revaluation, see [Currency and FX](/regional/currency-fx).

@@ -1,8 +1,8 @@
 ---
-title: "Fulfill stocked invoice items"
+title: "Fulfill stocked invoices and record customer returns"
 sidebarTitle: "Stock fulfillment"
-description: "Understand why invoicing and stock fulfillment are separate, how fulfillment affects recognized inventory cost, and why margin can remain incomplete until stock is posted out."
-keywords: ["invoice fulfillment", "stock fulfillment", "inventory COGS", "fulfill invoice", "invoice stock", "recognized cost"]
+description: "Fulfill stocked invoice lines, record a physical customer return, and distinguish stock disposition from a financial credit note."
+keywords: ["invoice fulfillment", "stock fulfillment", "customer return", "invoice credit note", "inventory COGS", "recognized cost"]
 ---
 
 For stocked products, billing the customer and moving inventory are separate events. Lynka keeps them separate so stock, margin, and Accounting do not assume goods left the business simply because an invoice exists.
@@ -27,6 +27,18 @@ Suppose an invoice contains 10 stocked units but only 6 have posted fulfillment.
 
 The fulfillment snapshot preserves the cost associated with the actual recognized movement.
 
+## Record a customer return
+
+Open the invoice's fulfillment panel to review posted dispatches and start a physical return. Choose a return quantity for each dispatched product, select whether Lynka should restock or write off the returned goods, and enter a reason. A return quantity cannot exceed the quantity already fulfilled for that line. Post the return after checking each line and disposition.
+
+For example, if 8 units were dispatched and the customer returns 2, record 2 units. Choose **Restock** if they can be sold again. Choose **Write off** if they cannot return to available stock. The physical return updates the stock record. It does not create a customer credit note automatically.
+
+### Create a financial credit separately
+
+Use the invoice's financial credit action when the customer balance should be reduced. Select the invoice lines and quantities, enter a reason, and create the credit note. A credit note does not change physical stock. If the workspace recognizes revenue on delivery, choose whether the credit cancels undelivered revenue or credits goods already delivered.
+
+If money was already received and must be returned, record a refund through the [invoice refund workflow](/product/agreements/invoices/void-refund). A physical return, credit note, and cash refund represent separate events and may require separate permissions.
+
 ## Troubleshooting missing cost
 
 If a stocked invoice shows revenue but product margin is incomplete, inspect the invoice fulfillment and posted fulfillment lines before editing product cost or the invoice total.
@@ -38,3 +50,5 @@ The issue can be operational fulfillment, not a calculation bug.
 - [Product margin](/product/inventory/products/product-margin)
 - [Stock levels and movements](/product/inventory/products/stock-levels)
 - [Invoice to ledger](/workflows/invoice-to-ledger)
+- [Create and use credit notes](/product/accounting/credit-notes)
+- [Void or refund an invoice](/product/agreements/invoices/void-refund)

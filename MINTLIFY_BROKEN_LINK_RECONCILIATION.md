@@ -1,5 +1,14 @@
 # Mintlify broken-link reconciliation
 
+## Current verification
+
+Date: 2026-12-12
+
+- Mintlify CLI reported **294 link occurrences in 109 files**.
+- `scripts/validate_docs.py --mintlify-report` resolved all **294 occurrences** to local pages and valid section anchors.
+- Genuinely unresolved links: **0**.
+- The repository validator now resolves Mintlify routes, local assets, and heading anchors before classifying a link as broken.
+
 Date: 2026-08-11
 
 ## Result
